@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="wl wl-escuro no-js">
+<html lang="pt-BR" class="wl wl-claro no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Gestão de TI proativa e cibersegurança para empresas: monitoramento, redes, backup e suporte contínuo para evitar paradas e proteger os seus dados.">
 <link rel="canonical" href="https://cyberbridge.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#09090D" data-claro="#FFFFFF" data-escuro="#09090D">
+<meta name="theme-color" content="#FFFFFF" data-claro="#FFFFFF" data-escuro="#09090D">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Cyber Bridge">
@@ -17,472 +17,462 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(h){h.className=h.className.replace('no-js','js');var t;try{t=localStorage.getItem('wl_tema')}catch(e){}if(t==='claro'||t==='escuro'){h.classList.remove('wl-claro','wl-escuro');h.classList.add('wl-'+t)}})(document.documentElement)</script>
-<style>@font-face{font-family:'Marca';src:url('fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
-/* Núcleo white label · base.css · v1.0.0
-   Componentes e temas claro/escuro. Só variáveis: a marca entra pelo tema.css do cliente. */
+<style>@font-face{font-family:'Marca';src:url('fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'MarcaMono';src:url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
+/* Núcleo white label · base.css · v2.0.0
+   Linguagem "planta técnica": papel e tinta, linhas finas, índices em mono,
+   títulos grandes, listas numeradas no lugar de cartões. Só variáveis: a marca entra pelo tema.css. */
 
-/* ---------- Temas ---------- */
+/* ========== Temas ========== */
 .wl {
-  --font: 'Marca', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --wrap: 1200px;
-  --gutter: 20px;
-  --sec-y: 88px;
-  --btn-radius: 999px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
-  --shadow-sm: 0 1px 2px rgb(16 16 24 / .06), 0 2px 8px rgb(16 16 24 / .04);
-  --shadow-md: 0 2px 6px rgb(16 16 24 / .05), 0 14px 34px -10px rgb(16 16 24 / .16);
-  --shadow-lg: 0 30px 70px -24px color-mix(in srgb, var(--brand-deep) 45%, transparent);
+  --font: 'Marca', 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'MarcaMono', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --wrap: 1280px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --sec-y: clamp(72px, 9vw, 128px);
+  --btn-radius: 4px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --hair: 1px solid var(--line);
+  /* largura de 3 das 12 colunas (com os espaços): alinha tudo com os títulos */
+  --c3: calc((100% - 440px) / 4 + 120px);
 }
 .wl-claro {
   color-scheme: light;
-  --bg: #FFFFFF;
-  --bg-alt: color-mix(in srgb, var(--brand) 4%, #FFFFFF);
+  --bg: #F5F4EF;
+  --bg-alt: #ECEBE4;
   --surface: #FFFFFF;
-  --surface-2: color-mix(in srgb, var(--brand) 6%, #FFFFFF);
-  --text: #121218;
-  --muted: #55555F;
-  --line: color-mix(in srgb, var(--brand) 6%, #E3E3EA);
-  --line-strong: color-mix(in srgb, var(--brand) 14%, #D2D2DC);
+  --text: #0D0F0C;
+  --muted: #545750;
+  --line: #D6D5CC;
+  --line-strong: #0D0F0C;
   --ink-brand: var(--ink-brand-light);
-  --tag-bg: color-mix(in srgb, var(--brand) 10%, #FFFFFF);
+  --tint: color-mix(in srgb, var(--brand) 10%, #F5F4EF);
   --focus: var(--focus-light);
-  --topo-bg: linear-gradient(180deg, color-mix(in srgb, var(--brand) 7%, #FFFFFF), #FFFFFF 85%);
   --desenho: var(--brand);
-  --escura-bg: #0E0E14;
+  --inverso-bg: #0D0F0C;
+  --inverso-text: #F5F4EF;
 }
 .wl-escuro {
   color-scheme: dark;
-  --bg: #09090D;
-  --bg-alt: #0F0F15;
-  --surface: #14141B;
-  --surface-2: color-mix(in srgb, var(--brand) 8%, #14141B);
-  --text: #F5F5F7;
-  --muted: #A9A9B6;
-  --line: rgba(255, 255, 255, .08);
-  --line-strong: rgba(255, 255, 255, .16);
+  --bg: #0B0C0A;
+  --bg-alt: #111310;
+  --surface: #171A16;
+  --text: #EDEDE6;
+  --muted: #A3A69C;
+  --line: #2A2D27;
+  --line-strong: #EDEDE6;
   --ink-brand: var(--ink-brand-dark);
-  --tag-bg: color-mix(in srgb, var(--brand) 14%, #09090D);
+  --tint: color-mix(in srgb, var(--brand) 12%, #0B0C0A);
   --focus: var(--ink-brand-dark);
-  --topo-bg: linear-gradient(180deg, color-mix(in srgb, var(--brand) 14%, #09090D), #09090D 85%);
   --desenho: var(--ink-brand-dark);
-  --escura-bg: #050508;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
-  --shadow-md: 0 18px 40px -16px rgb(0 0 0 / .6);
+  --inverso-bg: #EDEDE6;
+  --inverso-text: #0B0C0A;
 }
 
-/* ---------- Base ---------- */
+/* ========== Base ========== */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 400 1.0625rem/1.65 var(--font);
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-  overflow-x: clip;
+  font: 400 1.0625rem/1.6 var(--font); letter-spacing: -.005em;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
 img, svg { max-width: 100%; height: auto; }
-h1, h2, h3, h4 { margin: 0; font-weight: 800; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 p { margin: 0 0 1em; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
-a { color: var(--ink-brand); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a { color: var(--ink-brand); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-strong { font-weight: 700; color: var(--text); }
-ul, ol { margin: 0; padding: 0; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
-::selection { background: color-mix(in srgb, var(--brand) 30%, transparent); }
+strong { font-weight: 600; color: var(--text); }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--brand-btn); color: var(--on-brand); }
 .wl-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wl-wrap { width: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .wl-ico { flex: none; }
 
-.wl-pular {
-  position: absolute; left: 12px; top: -60px; z-index: 1000;
-  background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-weight: 700;
-}
+.wl-pular { position: absolute; left: 12px; top: -80px; z-index: 1000; background: var(--text); color: var(--bg); padding: 12px 18px; font-weight: 600; }
 .wl-pular:focus { top: 12px; }
 main:focus { outline: none; }
 
-/* ---------- Botões ---------- */
+/* ========== Botões: rótulo + célula da seta ========== */
 .wl-btn {
-  --h: 48px;
-  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
-  min-height: var(--h); padding: 0 calc(var(--h) * .5);
-  border: 1.5px solid transparent; border-radius: var(--btn-radius);
-  font: 700 1rem/1.1 var(--font); letter-spacing: -.005em; text-decoration: none; text-align: center;
-  cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s var(--ease), box-shadow .2s;
+  --h: 52px;
+  display: inline-flex; align-items: stretch; min-height: var(--h);
+  border: 1px solid transparent; border-radius: var(--btn-radius);
+  font: 600 1rem/1 var(--font); text-decoration: none; cursor: pointer; overflow: hidden;
+  transition: background .25s, color .25s, border-color .25s;
 }
-.wl-btn:hover { text-decoration: none; transform: translateY(-1px); }
-.wl-btn:active { transform: translateY(0); }
-.wl-btn--sm { --h: 40px; font-size: .9375rem; }
-.wl-btn--lg { --h: 56px; font-size: 1.0625rem; }
-.wl-btn--brand { background: var(--brand-btn); color: var(--on-brand); box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--brand) 80%, transparent); }
+.wl-btn:hover { text-decoration: none; }
+.wl-btn__t { display: flex; align-items: center; gap: 10px; padding: 0 22px; }
+.wl-btn__ar { display: grid; place-items: center; width: var(--h); border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+.wl-btn__ar .wl-ico { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.wl-btn:hover .wl-btn__ar .wl-ico { transform: translateX(4px); }
+.wl-btn .wl-btn__t .wl-ico { width: 20px; height: 20px; }
+.wl-btn--sm { --h: 42px; font-size: .9375rem; }
+.wl-btn--sm .wl-btn__t { padding: 0 16px; }
+.wl-btn--brand { background: var(--brand-btn); color: var(--on-brand); }
 .wl-btn--brand:hover { background: var(--brand-hover); }
 .wl-btn--wa { background: var(--wa); color: #fff; }
-.wl-btn--wa:hover { background: color-mix(in srgb, var(--wa) 86%, #000); }
-.wl-btn--ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
-.wl-btn--ghost:hover { border-color: var(--text); }
-.wl-btn--block { width: 100%; }
-.wl-btn .wl-ico { width: 1.15em; height: 1.15em; }
-.wl-btn--brand .wl-ico--seta { transition: transform .2s var(--ease); }
-.wl-btn--brand:hover .wl-ico--seta { transform: translateX(3px); }
-.wl-btn[disabled], .wl-btn[aria-busy="true"] { opacity: .65; cursor: progress; transform: none; }
+.wl-btn--wa:hover { background: color-mix(in srgb, var(--wa) 85%, #000); }
+.wl-btn--linha { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.wl-btn--linha:hover { background: var(--text); color: var(--bg); }
+.wl-btn--block { display: flex; width: 100%; }
+.wl-btn--block .wl-btn__t { flex: 1; justify-content: center; }
+.wl-btn[disabled], .wl-btn[aria-busy="true"] { opacity: .6; cursor: progress; }
 
-/* ---------- Etiqueta, títulos de seção ---------- */
-.wl-etq {
-  display: inline-flex; align-items: center; gap: .5em;
-  font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--ink-brand);
-}
-.wl-etq::before { content: ''; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
-.wl-sec { padding-block: var(--sec-y); position: relative; }
-.wl-sec--alt { background: var(--bg-alt); }
-.wl-sec__cab { max-width: 760px; margin-bottom: 48px; }
-.wl-sec__cab--centro { margin-inline: auto; text-align: center; }
-.wl-sec__cab--centro .wl-etq { justify-content: center; }
-.wl-sec__cab h2, .wl-h2 {
-  margin-top: 14px;
-  font-size: clamp(1.85rem, 1.15rem + 2.5vw, 3rem); line-height: 1.1; letter-spacing: -.03em;
-}
-.wl-sec__cab p { margin-top: 16px; font-size: 1.125rem; color: var(--muted); }
-.wl-sec__cab p strong { color: var(--text); }
-
-/* ---------- Cabeçalho ---------- */
-.wl-cab {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px);
-  border-bottom: 1px solid transparent; transition: background .25s, border-color .25s, box-shadow .25s;
-}
-.wl-cab.is-rolado { background: var(--bg); border-bottom-color: var(--line); box-shadow: var(--shadow-sm); }
-.wl-cab__in { display: flex; align-items: center; gap: 16px; min-height: 72px; }
-.wl-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.25rem; letter-spacing: -.03em; flex: none; }
+/* ========== Cabeçalho ========== */
+.wl-cab { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: var(--hair); transition: box-shadow .3s; }
+.wl-cab.is-rolado { box-shadow: 0 12px 30px -24px rgb(0 0 0 / .5); }
+.wl-cab__in { display: flex; align-items: center; gap: 20px; min-height: 68px; }
+.wl-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.2rem; letter-spacing: -.03em; flex: none; }
 .wl-logo:hover { text-decoration: none; }
-.wl-logo img { display: block; height: 34px; width: auto; }
+.wl-logo img { display: block; height: 30px; width: auto; }
 .wl-logo__b { color: var(--ink-brand); }
-.wl-logo__simbolo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-btn); color: var(--on-brand); }
+.wl-logo__simbolo { width: 30px; height: 30px; display: grid; place-items: center; background: var(--brand-btn); color: var(--on-brand); border-radius: var(--btn-radius); }
 .wl-claro .wl-logo [data-tema="escuro"], .wl-escuro .wl-logo [data-tema="claro"] { display: none; }
-.wl-claro .wl-logo img.wl-logo--mono { filter: brightness(0); opacity: .88; }
+.wl-claro .wl-logo img.wl-logo--mono { filter: brightness(0); }
 
 .wl-nav { margin-left: auto; }
-.wl-nav__lista { display: flex; align-items: center; gap: 4px; list-style: none; }
+.wl-nav__lista { display: flex; align-items: center; gap: 2px; }
 .wl-nav__item { position: relative; }
 .wl-nav__link, .wl-nav__abrir {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
-  border: 0; border-radius: 10px; background: none; color: var(--text);
-  font: 600 .9375rem var(--font); text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px;
+  background: none; border: 0; color: var(--text); cursor: pointer; text-decoration: none;
+  font-family: var(--mono); font-size: .8rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
 }
-.wl-nav__link:hover, .wl-nav__abrir:hover, .wl-nav__abrir[aria-expanded="true"] { background: var(--surface-2); text-decoration: none; }
-.wl-nav__abrir .wl-ico { width: 16px; height: 16px; transition: transform .2s; }
+.wl-nav__link:hover, .wl-nav__abrir:hover { color: var(--ink-brand); text-decoration: none; }
+.wl-nav__abrir .wl-ico { width: 14px; height: 14px; transition: transform .25s; }
+.wl-nav__abrir[aria-expanded="true"] { color: var(--ink-brand); }
 .wl-nav__abrir[aria-expanded="true"] .wl-ico { transform: rotate(180deg); }
-.wl-sub {
-  list-style: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 300px; padding: 8px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-md);
-}
-.wl-sub--largo { min-width: 380px; }
+.wl-sub { position: absolute; top: calc(100% + 13px); left: 0; min-width: 280px; background: var(--surface); border: 1px solid var(--line-strong); }
+.wl-sub--largo { min-width: 420px; }
 .js .wl-sub[hidden] { display: none; }
-.wl-sub a { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: .9375rem; }
-.wl-sub a:hover, .wl-sub a[aria-current] { background: var(--surface-2); }
-.wl-sub a small { display: block; color: var(--muted); font-weight: 400; font-size: .84rem; line-height: 1.4; margin-top: 2px; }
-.wl-sub .wl-sub__ico { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--tag-bg); color: var(--ink-brand); }
-.wl-sub .wl-sub__ico .wl-ico { width: 18px; height: 18px; }
+.wl-sub li + li { border-top: var(--hair); }
+.wl-sub a { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center; padding: 14px 16px; color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.wl-sub a:hover, .wl-sub a[aria-current] { background: var(--tint); }
+.wl-sub a small { grid-column: 2; color: var(--muted); font-weight: 400; font-size: .84rem; }
+.wl-sub__ico { grid-row: span 2; color: var(--ink-brand); display: grid; }
+.wl-sub__ico .wl-ico { width: 20px; height: 20px; }
 
-.wl-cab__acoes { display: flex; align-items: center; gap: 8px; margin-left: 8px; }
-.wl-icobtn {
-  width: 44px; height: 44px; display: inline-grid; place-items: center; flex: none;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); cursor: pointer;
-}
+.wl-cab__acoes { display: flex; align-items: center; gap: 8px; }
+.wl-icobtn { width: 44px; height: 44px; display: inline-grid; place-items: center; flex: none; background: transparent; border: 1px solid var(--line); border-radius: var(--btn-radius); color: var(--text); cursor: pointer; }
 .wl-icobtn:hover { border-color: var(--line-strong); }
-.wl-icobtn .wl-ico { width: 20px; height: 20px; }
+.wl-icobtn .wl-ico { width: 18px; height: 18px; }
 .wl-claro .wl-tema__sol, .wl-escuro .wl-tema__lua { display: none; }
 .wl-burger { display: none; }
 
 @media (max-width: 1199.98px) {
   .wl-burger { display: inline-grid; }
   .wl-cab__cta { display: none; }
-  .wl-nav { order: 9; margin: 0; }
-  .js .wl-nav { position: fixed; inset: 72px 0 0; z-index: 60; overflow-y: auto; background: var(--bg); padding: 16px var(--gutter) 40px; border-top: 1px solid var(--line); }
-  .js .wl-nav[hidden] { display: none; }
   .wl-cab__acoes { margin-left: auto; }
-  .wl-nav__lista { flex-direction: column; align-items: stretch; gap: 2px; }
-  .wl-nav__link, .wl-nav__abrir { width: 100%; justify-content: space-between; min-height: 52px; font-size: 1.0625rem; }
-  .wl-sub, .wl-sub--largo { position: static; min-width: 0; box-shadow: none; border: 0; background: none; padding: 0 0 8px 8px; }
-  .wl-nav__cta { margin-top: 16px; }
-  .wl-nav__cta .wl-btn { width: 100%; }
+  .js .wl-nav { position: fixed; inset: 69px 0 0; z-index: 60; overflow-y: auto; background: var(--bg); padding: 8px var(--gutter) 40px; margin: 0; }
+  .js .wl-nav[hidden] { display: none; }
+  .wl-nav__lista { flex-direction: column; align-items: stretch; gap: 0; }
+  .wl-nav__item { border-bottom: var(--hair); }
+  .wl-nav__link, .wl-nav__abrir { width: 100%; justify-content: space-between; min-height: 60px; padding: 0; font-size: .9rem; }
+  .wl-sub, .wl-sub--largo { position: static; min-width: 0; border: 0; background: none; margin-bottom: 12px; }
+  .wl-sub a { padding: 12px 0; }
+  .wl-nav__cta { border: 0; margin-top: 24px; }
+  .wl-nav__cta .wl-btn { display: flex; }
+  .wl-nav__cta .wl-btn__t { flex: 1; }
 }
 @media (min-width: 1200px) { .wl-nav__cta { display: none; } }
-@media (max-width: 1199.98px) { .no-js .wl-nav { width: 100%; } .no-js .wl-cab__in { flex-wrap: wrap; } }
+.no-js .wl-cab__in { flex-wrap: wrap; }
 
-/* ---------- Fundo da marca (topo e chamada final) ---------- */
+/* ========== Fundo (desenho da marca) ========== */
 .wl-fundo { position: relative; isolation: isolate; overflow: hidden; }
 .wl-fundo__camada { position: absolute; inset: 0; z-index: -1; pointer-events: none; color: var(--desenho); }
-.wl-fundo__camada::before {
-  content: ''; position: absolute; inset: 0;
-  background:
-    radial-gradient(42% 60% at var(--g1x, 80%) var(--g1y, 10%), color-mix(in srgb, var(--brand) calc(var(--glow, .16) * 100%), transparent), transparent 70%),
-    radial-gradient(38% 55% at var(--g2x, 10%) var(--g2y, 90%), color-mix(in srgb, var(--brand-soft) calc(var(--glow, .16) * 70%), transparent), transparent 70%);
-}
-.wl-fundo__desenho { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent); mask-image: linear-gradient(180deg, #000 40%, transparent); }
+.wl-fundo__camada::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 60% at var(--g1x, 80%) var(--g1y, 20%), color-mix(in srgb, var(--brand) calc(var(--glow, .16) * 90%), transparent), transparent 72%); }
+.wl-fundo__desenho { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(100deg, transparent 15%, #000 70%); mask-image: linear-gradient(100deg, transparent 15%, #000 70%); }
 
-/* ---------- Topo (hero) ---------- */
-.wl-topo { background: var(--topo-bg); padding: 56px 0 88px; }
-.wl-topo__grade { display: grid; gap: 48px; align-items: start; }
-@media (min-width: 1024px) { .wl-topo { padding: 80px 0 112px; } .wl-topo__grade { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; } }
-.wl-selo {
-  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; margin-bottom: 22px;
-  border: 1px solid var(--line-strong); border-radius: 999px; background: color-mix(in srgb, var(--surface) 80%, transparent);
-  font-size: .875rem; font-weight: 600;
-}
-.wl-selo__pt { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-btn); color: var(--on-brand); }
-.wl-selo__pt .wl-ico { width: 14px; height: 14px; }
-.wl-topo h1 {
-  font-size: clamp(2.3rem, 1.15rem + 4.5vw, 4.35rem); line-height: 1.04; letter-spacing: -.034em;
-}
-.wl-hl { color: var(--ink-brand); position: relative; }
-.wl-topo__lead { margin-top: 22px; font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); color: var(--muted); max-width: 40em; }
+/* ========== Topo ========== */
+.wl-topo { padding: clamp(40px, 6vw, 72px) 0 0; border-bottom: var(--hair); }
+.wl-topo__selo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(20px, 3vw, 32px); padding: 8px 12px; border: var(--hair); background: var(--bg); font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.wl-topo__selo strong { color: var(--ink-brand); font-weight: 600; }
+.wl-pulso { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-btn); box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 60%, transparent); animation: wl-pulso 2.4s infinite; }
+@keyframes wl-pulso { 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.wl-topo h1 { font-size: clamp(2.6rem, .9rem + 6.6vw, 7rem); line-height: .94; letter-spacing: -.045em; font-weight: 600; max-width: 14ch; }
+.wl-hl { font-style: normal; color: var(--ink-brand); }
+.wl-topo__grade { display: grid; gap: 40px; margin-top: clamp(32px, 5vw, 64px); padding-bottom: clamp(48px, 6vw, 80px); }
+@media (min-width: 1024px) { .wl-topo__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; } }
+.wl-topo__lead { font-size: clamp(1.125rem, 1rem + .4vw, 1.3rem); line-height: 1.5; color: var(--muted); max-width: 34em; }
 .wl-topo__lead strong { color: var(--text); }
-.wl-beneficios { list-style: none; display: grid; gap: 12px; margin-top: 28px; }
-@media (min-width: 640px) { .wl-beneficios { grid-template-columns: 1fr 1fr; } }
-.wl-beneficios li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .98rem; line-height: 1.4; }
-.wl-beneficios .wl-ico { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--tag-bg); color: var(--ink-brand); stroke-width: 3; }
+.wl-beneficios { margin-top: 32px; border-top: var(--hair); counter-reset: ben; }
+.wl-beneficios li { counter-increment: ben; display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-bottom: var(--hair); font-weight: 500; line-height: 1.4; }
+.wl-beneficios li::before { content: counter(ben, decimal-leading-zero); font-family: var(--mono); font-size: .75rem; color: var(--ink-brand); padding-top: .2em; }
 .wl-botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.wl-provas { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px; list-style: none; color: var(--muted); font-size: .9rem; }
-.wl-provas li { display: inline-flex; align-items: center; gap: 6px; }
+.wl-provas { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; }
+.wl-provas li { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .wl-provas .wl-ico { width: 16px; height: 16px; color: var(--ink-brand); }
 
-/* Formulário do topo */
-.wl-form-card {
-  position: relative; padding: 28px; border-radius: calc(var(--radius) + 4px);
-  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lg), var(--shadow-md);
-}
-.wl-form-card::before {
-  content: ''; position: absolute; inset: -1px -1px auto; height: 4px; border-radius: calc(var(--radius) + 4px) calc(var(--radius) + 4px) 0 0;
-  background: linear-gradient(90deg, var(--brand-btn), var(--brand-alt));
-}
-@media (min-width: 640px) { .wl-form-card { padding: 34px; } }
-.wl-form-card h2 { font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; }
-.wl-form-card > p { color: var(--muted); margin-top: 8px; font-size: .98rem; }
-.wl-form { display: grid; gap: 16px; margin-top: 22px; }
+/* Ficha do formulário */
+.wl-ficha { background: var(--surface); border: 1px solid var(--line-strong); }
+.wl-ficha__topo { display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--brand-btn); color: var(--on-brand); font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+.wl-ficha__corpo { padding: clamp(22px, 3vw, 32px); }
+.wl-ficha h2 { font-size: clamp(1.4rem, 1.2rem + .6vw, 1.75rem); letter-spacing: -.03em; line-height: 1.15; }
+.wl-ficha__corpo > p { color: var(--muted); margin-top: 8px; font-size: .98rem; }
+.wl-form { display: grid; gap: 18px; margin-top: 24px; }
 .wl-campo { display: grid; gap: 6px; }
-.wl-campo label { font-weight: 700; font-size: .9rem; }
-.wl-campo input, .wl-campo select, .wl-campo textarea {
-  width: 100%; min-height: 50px; padding: 12px 14px;
-  border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--bg); color: var(--text);
-  font: 500 1rem var(--font); transition: border-color .15s, box-shadow .15s;
+.wl-campo label { font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.wl-campo input, .wl-campo select {
+  width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--btn-radius);
+  background: var(--bg); color: var(--text); font: 500 1rem var(--font); transition: border-color .2s, box-shadow .2s;
 }
-.wl-campo select { appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
-.wl-campo input::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
-.wl-campo input:focus, .wl-campo select:focus, .wl-campo textarea:focus { outline: none; border-color: var(--ink-brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); }
-.wl-campo [aria-invalid="true"] { border-color: #C8102E; }
-.wl-escuro .wl-campo [aria-invalid="true"] { border-color: #FF7A8A; }
+.wl-campo input:hover, .wl-campo select:hover { border-color: color-mix(in srgb, var(--text) 45%, var(--line)); }
+.wl-campo select { appearance: none; padding-right: 42px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+.wl-campo input::placeholder { color: color-mix(in srgb, var(--muted) 75%, transparent); }
+.wl-campo input:focus, .wl-campo select:focus { outline: none; border-color: var(--ink-brand); box-shadow: inset 0 0 0 1px var(--ink-brand); }
+.wl-campo [aria-invalid="true"] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }
+.wl-escuro .wl-campo [aria-invalid="true"] { border-color: #FF8A80; box-shadow: inset 0 0 0 1px #FF8A80; }
+@media (min-width: 640px) { .wl-form__dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } }
 .wl-isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.wl-form__legal { font-size: .8rem; color: var(--muted); text-align: center; margin: 0; }
-.wl-msg { padding: 12px 14px; border-radius: 12px; font-weight: 600; font-size: .95rem; }
+.wl-form__legal { font-size: .8rem; color: var(--muted); margin: 0; }
+.wl-msg { padding: 14px 16px; border-left: 3px solid; font-weight: 500; font-size: .95rem; background: var(--bg); }
 .wl-msg[hidden] { display: none; }
-.wl-msg--ok { background: color-mix(in srgb, #0B7A3B 12%, var(--surface)); color: var(--text); border: 1px solid color-mix(in srgb, #0B7A3B 40%, transparent); }
-.wl-msg--erro { background: color-mix(in srgb, #C8102E 10%, var(--surface)); color: var(--text); border: 1px solid color-mix(in srgb, #C8102E 40%, transparent); }
+.wl-msg--ok { border-color: #0B7A3B; }
+.wl-msg--erro { border-color: #B3261E; }
+.wl-escuro .wl-msg--erro { border-color: #FF8A80; }
+.wl-ficha > .wl-msg--ok { margin: 0 clamp(22px, 3vw, 32px) clamp(22px, 3vw, 32px); }
 
-/* ---------- Prova: números e clientes ---------- */
-.wl-numeros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+/* ========== Seção e cabeçalho de seção ========== */
+.wl-sec { padding-block: var(--sec-y); position: relative; border-bottom: var(--hair); }
+.wl-sec--alt { background: var(--bg-alt); }
+.wl-sh { display: grid; gap: 16px 40px; margin-bottom: clamp(40px, 5vw, 72px); }
+@media (min-width: 1024px) { .wl-sh { grid-template-columns: calc(var(--c3) - 40px) minmax(0, 1fr); } }
+.wl-sh__idx { display: flex; align-items: center; gap: 12px; height: fit-content; padding-top: 6px; margin: 0; font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.wl-sh__idx span { color: var(--ink-brand); }
+.wl-sh__idx::after { content: ''; flex: 1; max-width: 64px; height: 1px; background: var(--line); }
+.wl-sh h2 { font-size: clamp(2rem, 1.1rem + 3.2vw, 3.75rem); line-height: 1; letter-spacing: -.04em; max-width: 18ch; }
+.wl-sh__main > p { margin-top: 20px; font-size: 1.15rem; color: var(--muted); max-width: 38em; }
+.wl-sh__main > p strong { color: var(--text); }
+
+/* ========== Prova: números e clientes ========== */
+.wl-numeros { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line-strong); }
 @media (min-width: 1024px) { .wl-numeros { grid-template-columns: repeat(4, 1fr); } }
-.wl-num { background: var(--surface); padding: 28px 24px; }
-.wl-num strong { display: block; font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); line-height: 1; letter-spacing: -.04em; color: var(--ink-brand); }
-.wl-num span { display: block; margin-top: 10px; color: var(--muted); font-size: .95rem; line-height: 1.4; }
-.wl-num small { display: block; margin-top: 6px; color: var(--muted); font-size: .75rem; }
-.wl-clientes { margin-top: 48px; display: flex; align-items: center; gap: 16px; }
-.wl-clientes__titulo { flex: none; font-size: .85rem; font-weight: 700; color: var(--muted); max-width: 140px; line-height: 1.3; }
-.wl-marquee { flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.wl-marquee ul { display: flex; gap: 48px; width: max-content; list-style: none; animation: wl-rolar 40s linear infinite; }
-.wl-marquee li { font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; color: var(--muted); white-space: nowrap; }
+.wl-num { padding: 24px 20px 24px 0; border-bottom: var(--hair); }
+.wl-num strong { display: block; font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+.wl-num span { display: block; margin-top: 12px; color: var(--muted); font-size: .95rem; }
+.wl-num small { display: block; margin-top: 6px; font-family: var(--mono); font-size: .68rem; color: var(--muted); text-transform: uppercase; }
+.wl-clientes { margin-top: 48px; display: flex; align-items: center; gap: 20px; border-block: var(--hair); padding: 18px 0; }
+.wl-clientes__titulo { flex: none; margin: 0; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.wl-marquee { flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.wl-marquee ul { display: flex; gap: 56px; width: max-content; animation: wl-rolar 45s linear infinite; }
+.wl-marquee li { font-weight: 600; font-size: 1.25rem; letter-spacing: -.03em; white-space: nowrap; }
 .wl-marquee.is-pausado ul { animation-play-state: paused; }
 @keyframes wl-rolar { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .wl-marquee ul { animation: none; flex-wrap: wrap; width: auto; } }
 
-/* ---------- Definição ---------- */
-.wl-def { display: grid; gap: 40px; }
-@media (min-width: 1024px) { .wl-def { grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: start; } }
-.wl-def__texto p { font-size: 1.125rem; color: var(--muted); }
-.wl-def__texto p:first-of-type { font-size: 1.25rem; color: var(--text); }
-.wl-resumo dl { margin: 0; }
-.wl-resumo { margin: 0; padding: 28px; border-radius: var(--radius); background: var(--surface-2); border: 1px solid var(--line); }
-@media (min-width: 1024px) { .wl-resumo { position: sticky; top: 100px; } }
-.wl-resumo__tit { font-weight: 800; display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
-.wl-resumo__tit .wl-ico { width: 20px; height: 20px; color: var(--ink-brand); }
-.wl-resumo dt { font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-brand); margin-top: 16px; }
-.wl-resumo dd { margin: 4px 0 0; }
+/* ========== Definição + ficha técnica ========== */
+.wl-def { display: grid; gap: 48px; }
+@media (min-width: 1024px) { .wl-def { grid-template-columns: calc(var(--c3) - 40px) 5fr 4fr; gap: 40px; } .wl-def__txt { grid-column: 2; } }
+.wl-def__txt p { font-size: 1.125rem; color: var(--muted); }
+.wl-def__txt p:first-child { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.6rem); line-height: 1.35; color: var(--text); letter-spacing: -.02em; }
+.wl-spec { border: 1px solid var(--line-strong); background: var(--surface); height: fit-content; }
+@media (min-width: 1024px) { .wl-spec { position: sticky; top: 96px; } }
+.wl-spec__t { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 18px; border-bottom: 1px solid var(--line-strong); font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+.wl-spec__t .wl-ico { width: 16px; height: 16px; color: var(--ink-brand); }
+.wl-spec dl { margin: 0; }
+.wl-spec dl > div { padding: 16px 18px; }
+.wl-spec dl > div + div { border-top: var(--hair); }
+.wl-spec dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-brand); }
+.wl-spec dd { margin: 4px 0 0; font-weight: 500; line-height: 1.45; }
 
-/* ---------- Sinais e cartões ---------- */
-.wl-sinais { display: grid; gap: 16px; list-style: none; }
-@media (min-width: 768px) { .wl-sinais { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .wl-sinais { grid-template-columns: repeat(3, 1fr); } }
-.wl-sinal { display: flex; gap: 14px; padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.wl-sinal p { margin: 0; font-weight: 600; line-height: 1.45; }
+/* ========== Sinais ========== */
+.wl-sinais { display: grid; border-top: 1px solid var(--line-strong); }
+@media (min-width: 768px) { .wl-sinais { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+@media (min-width: 1024px) { .wl-sinais { margin-left: var(--c3); } }
+.wl-sinais li { display: grid; grid-template-columns: 48px 1fr; align-items: start; gap: 12px; padding: 22px 0; border-bottom: var(--hair); }
+.wl-sinais__n { font-family: var(--mono); font-size: .72rem; color: var(--muted); padding-top: .3em; }
+.wl-sinais__n .wl-ico { display: block; width: 22px; height: 22px; margin-top: 10px; color: var(--ink-brand); }
+.wl-sinais p { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
 
-.wl-cards { display: grid; gap: 20px; }
-@media (min-width: 768px) { .wl-cards { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .wl-cards { grid-template-columns: repeat(3, 1fr); } }
-.wl-card {
-  position: relative; display: flex; flex-direction: column; padding: 28px;
-  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
-  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+/* ========== Serviços: lista numerada ========== */
+.wl-lista { border-top: 1px solid var(--line-strong); }
+.wl-linha { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 8px 16px; padding: 28px 0; border-bottom: var(--hair); transition: background .35s var(--ease), padding .35s var(--ease); }
+.wl-linha__n { font-family: var(--mono); font-size: .75rem; color: var(--ink-brand); padding-top: .55em; }
+.wl-linha__ico { display: none; }
+.wl-linha h3 { font-size: clamp(1.35rem, 1.1rem + .9vw, 2rem); letter-spacing: -.035em; line-height: 1.1; }
+.wl-linha p { grid-column: 2; margin: 0; color: var(--muted); max-width: 36em; }
+.wl-linha a { color: inherit; text-decoration: none; }
+.wl-linha a::after { content: ''; position: absolute; inset: 0; }
+@media (min-width: 1024px) {
+  .wl-linha { grid-template-columns: calc(var(--c3) - 40px) minmax(0, 1fr) 56px minmax(0, 1.15fr); gap: 40px; align-items: center; padding: 32px 0; }
+  .wl-linha__ico { display: grid; place-items: center; width: 56px; height: 56px; border: var(--hair); color: var(--ink-brand); background: var(--bg); transition: background .35s, color .35s; }
+  .wl-linha__ico .wl-ico { width: 24px; height: 24px; }
+  .wl-linha p { grid-column: auto; }
+  .wl-linha:hover { background: var(--tint); }
+  .wl-linha__n { padding: 0 0 0 0; transition: padding .35s var(--ease); }
+  .wl-linha:hover .wl-linha__n { padding-left: 16px; }
+  .wl-linha:hover .wl-linha__ico { background: var(--brand-btn); color: var(--on-brand); border-color: transparent; }
 }
-.wl-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
-.wl-card h3 { font-size: 1.1875rem; line-height: 1.2; letter-spacing: -.02em; margin-top: 20px; }
-.wl-card p { margin-top: 10px; color: var(--muted); font-size: 1rem; }
-.wl-card__link { margin-top: auto; padding-top: 18px; display: inline-flex; gap: 6px; align-items: center; font-weight: 700; text-decoration: none; }
-.wl-card__link .wl-ico { width: 18px; height: 18px; }
-.wl-card__num { position: absolute; top: 24px; right: 26px; font-weight: 800; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.wl-ico-box {
-  width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 14px;
-  background: linear-gradient(135deg, var(--tag-bg), color-mix(in srgb, var(--brand) 4%, var(--surface)));
-  color: var(--ink-brand); border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
-}
-.wl-ico-box .wl-ico { width: 24px; height: 24px; }
-.wl-ico-box--sm { width: 40px; height: 40px; border-radius: 12px; }
-.wl-ico-box--sm .wl-ico { width: 20px; height: 20px; }
 
-/* ---------- Tabela ---------- */
-.wl-tabela-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.wl-tabela { width: 100%; border-collapse: collapse; font-size: .98rem; }
-.wl-tabela caption { text-align: left; padding: 18px 20px 0; color: var(--muted); font-size: .9rem; caption-side: top; }
-.wl-tabela th, .wl-tabela td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-.wl-tabela thead th { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.wl-tabela tbody th { font-weight: 700; }
+/* ========== Tabela comparativa ========== */
+.wl-tabela-wrap { border: 1px solid var(--line-strong); background: var(--surface); }
+.wl-tabela { width: 100%; border-collapse: collapse; }
+.wl-tabela caption { caption-side: top; text-align: left; padding: 12px 20px; border-bottom: 1px solid var(--line-strong); font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.wl-tabela th, .wl-tabela td { padding: 18px 20px; text-align: left; vertical-align: top; border-bottom: var(--hair); }
+.wl-tabela thead th { font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.wl-tabela tbody th { font-weight: 600; width: 22%; }
+.wl-tabela td { color: var(--muted); }
 .wl-tabela tr:last-child > * { border-bottom: 0; }
-.wl-tabela--comp td:last-child, .wl-tabela--comp th:last-child { background: color-mix(in srgb, var(--brand) 7%, transparent); }
-.wl-tabela--comp thead th:last-child { color: var(--ink-brand); }
+.wl-tabela--comp td:last-child { color: var(--text); font-weight: 500; background: var(--tint); }
+.wl-tabela--comp thead th:last-child { background: var(--brand-btn); color: var(--on-brand); }
 @media (max-width: 767.98px) {
-  .wl-tabela-wrap { border: 0; background: none; overflow: visible; }
-  .wl-tabela, .wl-tabela tbody, .wl-tabela tr, .wl-tabela td, .wl-tabela tbody th { display: block; }
+  .wl-tabela, .wl-tabela tbody, .wl-tabela tr, .wl-tabela td, .wl-tabela tbody th { display: block; width: auto; }
   .wl-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .wl-tabela caption { display: block; padding: 0 0 12px; }
-  .wl-tabela tr { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-bottom: 12px; overflow: hidden; }
-  .wl-tabela td, .wl-tabela tbody th { border-bottom: 1px solid var(--line); padding: 12px 16px; }
-  .wl-tabela td::before { content: attr(data-rotulo); display: block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+  .wl-tabela caption { display: block; }
+  .wl-tabela tr { border-bottom: 1px solid var(--line-strong); }
+  .wl-tabela tr:last-child { border-bottom: 0; }
+  .wl-tabela td, .wl-tabela tbody th { border-bottom: var(--hair); padding: 12px 16px; }
+  .wl-tabela tbody th { background: var(--bg-alt); }
+  .wl-tabela td::before { content: attr(data-rotulo); display: block; font-family: var(--mono); font-size: .68rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; font-weight: 400; }
 }
 
-/* ---------- Passos (seção escura, sempre) ---------- */
-.wl-sec--escura { background: var(--escura-bg); color: #F5F5F7; --text: #F5F5F7; --muted: #A9A9B6; --line: rgba(255,255,255,.1); --ink-brand: var(--ink-brand-dark); --focus: var(--ink-brand-dark); --surface: #14141B; --tag-bg: color-mix(in srgb, var(--brand) 18%, #09090D); }
-.wl-sec--escura a:not(.wl-btn) { color: var(--ink-brand-dark); }
-.wl-passos-grade { display: grid; gap: 48px; }
-@media (min-width: 1024px) { .wl-passos-grade { grid-template-columns: .9fr 1.1fr; gap: 80px; } .wl-passos-grade .wl-sec__cab { position: sticky; top: 110px; align-self: start; } }
-.wl-passos { list-style: none; counter-reset: passo; display: grid; gap: 14px; }
-.wl-passo { counter-increment: passo; position: relative; padding: 26px 26px 26px 84px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.wl-passo::before {
-  content: counter(passo, decimal-leading-zero); position: absolute; left: 24px; top: 24px;
-  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
-  background: var(--brand-btn); color: var(--on-brand); font-weight: 800; font-size: .95rem;
+/* ========== Etapas: linha do tempo (seção invertida) ========== */
+.wl-sec--inversa { background: var(--inverso-bg); color: var(--inverso-text); --text: var(--inverso-text); --line: color-mix(in srgb, var(--inverso-text) 18%, transparent); --line-strong: var(--inverso-text); }
+.wl-claro .wl-sec--inversa { --muted: #A3A69C; --ink-brand: var(--ink-brand-dark); --focus: var(--ink-brand-dark); --bg: #0D0F0C; }
+.wl-escuro .wl-sec--inversa { --muted: #545750; --ink-brand: var(--ink-brand-light); --focus: var(--focus-light); --bg: #EDEDE6; }
+.wl-trilho { display: grid; counter-reset: etapa; }
+.wl-etapa { counter-increment: etapa; position: relative; padding: 0 0 40px 56px; }
+.wl-etapa::before { content: counter(etapa, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--mono); font-size: .75rem; color: var(--ink-brand); }
+.wl-etapa::after { content: ''; position: absolute; left: 7px; top: 28px; bottom: 8px; width: 1px; background: var(--line); }
+.wl-etapa:last-child::after { display: none; }
+.wl-etapa h3 { font-size: 1.5rem; letter-spacing: -.03em; line-height: 1.15; }
+.wl-etapa p { color: var(--muted); margin-top: 10px; }
+.wl-etapa__prazo { display: inline-flex; gap: 6px; align-items: center; margin-top: 14px; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; color: var(--ink-brand); }
+.wl-etapa__prazo .wl-ico { width: 14px; height: 14px; }
+@media (min-width: 1024px) {
+  .wl-trilho { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+  .wl-etapa { padding: 40px 32px 0 0; }
+  .wl-etapa::before { position: static; display: block; margin-bottom: 40px; font-size: clamp(3rem, 2rem + 2.5vw, 4.5rem); font-family: var(--font); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+  .wl-etapa::after { left: 0; top: -5px; bottom: auto; width: 9px; height: 9px; background: var(--brand-btn); }
+  .wl-etapa:last-child::after { display: block; }
+  .wl-etapa + .wl-etapa { padding-left: 24px; border-left: var(--hair); }
+  .wl-etapa + .wl-etapa::after { left: -5px; }
 }
-.wl-passo h3 { font-size: 1.1875rem; letter-spacing: -.02em; }
-.wl-passo p { color: var(--muted); margin-top: 8px; }
-.wl-passo__prazo { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; font-size: .85rem; font-weight: 700; color: var(--ink-brand); }
-.wl-passo__prazo .wl-ico { width: 16px; height: 16px; }
+.wl-sec--inversa .wl-botoes { margin-top: 56px; }
 
-/* ---------- Pessoas ---------- */
-.wl-pessoas { display: grid; gap: 20px; }
-@media (min-width: 768px) { .wl-pessoas { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .wl-pessoas { grid-template-columns: repeat(3, 1fr); } }
-.wl-pessoa { padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.wl-pessoa__foto { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--tag-bg); display: grid; place-items: center; color: var(--ink-brand); }
-.wl-pessoa h3 { margin-top: 16px; font-size: 1.15rem; }
-.wl-pessoa__cargo { color: var(--ink-brand); font-weight: 700; font-size: .9rem; margin: 2px 0 10px; }
-.wl-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-bottom: 12px; }
-.wl-tags li { padding: 3px 10px; border-radius: 999px; background: var(--tag-bg); font-size: .78rem; font-weight: 700; }
+/* ========== Pessoas ========== */
+.wl-pessoas { display: grid; border-top: 1px solid var(--line-strong); }
+@media (min-width: 768px) { .wl-pessoas { grid-template-columns: repeat(3, 1fr); } }
+.wl-pessoa { padding: 28px 24px 28px 0; border-bottom: var(--hair); }
+.wl-pessoa__foto { width: 88px; height: 88px; object-fit: cover; display: grid; place-items: center; background: var(--tint); color: var(--ink-brand); filter: grayscale(1); }
+.wl-pessoa h3 { margin-top: 18px; font-size: 1.25rem; letter-spacing: -.02em; }
+.wl-pessoa__cargo { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-brand); margin: 4px 0 12px; }
+.wl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.wl-tags li { padding: 2px 8px; border: var(--hair); font-family: var(--mono); font-size: .68rem; text-transform: uppercase; }
 .wl-pessoa p { color: var(--muted); font-size: .98rem; }
 
-/* ---------- Preço ---------- */
-.wl-preco { display: grid; gap: 24px; }
-@media (min-width: 1024px) { .wl-preco { grid-template-columns: 1fr 1fr; align-items: stretch; } }
-.wl-fatores { list-style: none; display: grid; gap: 12px; }
-.wl-fatores li { display: flex; gap: 12px; padding: 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.wl-fatores strong { display: block; }
-.wl-fatores span { color: var(--muted); font-size: .95rem; }
-.wl-faixa { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 36px; border-radius: var(--radius); color: var(--on-brand); background: linear-gradient(135deg, var(--brand-btn), var(--brand-alt)); }
-.wl-faixa, .wl-faixa strong, .wl-faixa p { color: var(--on-brand); }
-.wl-faixa__valor { font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
-.wl-faixa .wl-btn { align-self: flex-start; background: var(--on-brand); color: var(--brand-deep); margin-top: 8px; }
+/* ========== Preço ========== */
+.wl-preco { display: grid; gap: 32px; }
+@media (min-width: 1024px) { .wl-preco { grid-template-columns: 7fr 5fr; gap: 48px; } }
+.wl-fatores { border-top: 1px solid var(--line-strong); }
+.wl-fatores li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 20px 0; border-bottom: var(--hair); }
+.wl-fatores .wl-ico { width: 22px; height: 22px; color: var(--ink-brand); }
+.wl-fatores strong { display: block; font-size: 1.1rem; }
+.wl-fatores span { color: var(--muted); }
+.wl-faixa { display: flex; flex-direction: column; gap: 12px; padding: 32px; background: var(--brand-btn); color: var(--on-brand); }
+.wl-faixa p, .wl-faixa strong { color: var(--on-brand); }
+.wl-faixa__rot { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.wl-faixa__valor { font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.5rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+.wl-faixa .wl-btn { align-self: flex-start; margin-top: 12px; background: var(--on-brand); color: var(--brand-btn); }
 .wl-faixa :focus-visible { outline-color: var(--on-brand); }
 
-/* ---------- FAQ ---------- */
-.wl-faq { max-width: 860px; margin-inline: auto; display: grid; gap: 12px; }
-.wl-faq details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: border-color .2s, box-shadow .2s; }
-.wl-faq details[open] { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); box-shadow: var(--shadow-sm); }
-.wl-faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; cursor: pointer; font-weight: 700; font-size: 1.0625rem; line-height: 1.35; }
+/* ========== Perguntas frequentes ========== */
+.wl-faq { border-top: 1px solid var(--line-strong); }
+@media (min-width: 1024px) { .wl-faq { margin-left: var(--c3); } }
+.wl-faq details { border-bottom: var(--hair); }
+.wl-faq summary { display: grid; grid-template-columns: 44px 1fr 28px; gap: 12px; align-items: start; padding: 26px 0; cursor: pointer; list-style: none; }
 .wl-faq summary::-webkit-details-marker { display: none; }
-.wl-faq summary .wl-faq__mais { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--tag-bg); color: var(--ink-brand); transition: transform .25s var(--ease); }
-.wl-faq summary .wl-ico { width: 18px; height: 18px; }
-.wl-faq details[open] .wl-faq__mais { transform: rotate(180deg); }
-.wl-faq__resp { padding: 0 24px 22px; color: var(--muted); }
-.wl-faq h3 { font: inherit; }
+.wl-faq summary:hover h3 { color: var(--ink-brand); }
+.wl-faq__n { font-family: var(--mono); font-size: .72rem; color: var(--muted); padding-top: .5em; }
+.wl-faq h3 { font-size: clamp(1.15rem, 1rem + .5vw, 1.45rem); letter-spacing: -.025em; line-height: 1.25; transition: color .2s; }
+.wl-faq__x { position: relative; width: 28px; height: 28px; border: var(--hair); margin-top: 2px; }
+.wl-faq__x::before, .wl-faq__x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform .3s var(--ease); }
+.wl-faq__x::after { transform: translate(-50%, -50%) rotate(90deg); }
+.wl-faq details[open] .wl-faq__x { background: var(--brand-btn); color: var(--on-brand); border-color: transparent; }
+.wl-faq details[open] .wl-faq__x::after { transform: translate(-50%, -50%) rotate(0); }
+.wl-faq__resp { padding: 0 40px 28px 56px; color: var(--muted); font-size: 1.05rem; max-width: 52em; }
 
-/* ---------- Chamada final ---------- */
-.wl-chamada { padding-block: 24px var(--sec-y); }
-.wl-chamada__caixa { position: relative; isolation: isolate; overflow: hidden; padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 72px); border-radius: calc(var(--radius) + 8px); background: var(--brand-deep); color: #fff; text-align: center; --desenho: var(--brand-soft); }
-.wl-chamada__caixa .wl-fundo__camada::before { background: radial-gradient(50% 80% at var(--g1x, 80%) 0%, color-mix(in srgb, var(--brand) 70%, transparent), transparent 70%), radial-gradient(45% 70% at var(--g2x, 10%) 100%, color-mix(in srgb, var(--brand-soft) 35%, transparent), transparent 70%); }
-.wl-chamada h2 { font-size: clamp(1.85rem, 1.15rem + 2.5vw, 3rem); line-height: 1.1; letter-spacing: -.03em; max-width: 18em; margin-inline: auto; color: #fff; }
-.wl-chamada p { color: rgb(255 255 255 / .82); font-size: 1.125rem; max-width: 36em; margin: 16px auto 0; }
-.wl-chamada .wl-botoes { justify-content: center; }
-.wl-chamada .wl-btn--ghost { color: #fff; border-color: rgb(255 255 255 / .4); }
-.wl-chamada .wl-btn--ghost:hover { border-color: #fff; }
-.wl-chamada :focus-visible { outline-color: #fff; }
+/* ========== Chamada final: faixa na cor da marca ========== */
+.wl-final { background: var(--brand-btn); color: var(--on-brand); padding-block: clamp(72px, 10vw, 140px); --desenho: var(--on-brand); }
+.wl-final .wl-fundo__camada::before { display: none; }
+.wl-final .wl-fundo__desenho { opacity: .14 !important; -webkit-mask-image: none; mask-image: none; }
+.wl-final__k { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 24px; color: var(--on-brand); }
+.wl-final h2 { font-size: clamp(2.4rem, 1rem + 5vw, 5.5rem); line-height: .98; letter-spacing: -.045em; max-width: 16ch; color: var(--on-brand); }
+.wl-final p { color: var(--on-brand); font-size: 1.2rem; max-width: 34em; margin-top: 24px; }
+.wl-final .wl-btn--brand { background: var(--on-brand); color: var(--brand-btn); }
+.wl-final .wl-btn--brand:hover { background: color-mix(in srgb, var(--on-brand) 88%, var(--brand)); }
+.wl-final .wl-btn--linha { color: var(--on-brand); border-color: var(--on-brand); }
+.wl-final .wl-btn--linha:hover { background: var(--on-brand); color: var(--brand-btn); }
+.wl-final :focus-visible { outline-color: var(--on-brand); }
 
-/* ---------- Rodapé ---------- */
-.wl-rod { border-top: 1px solid var(--line); background: var(--bg-alt); padding: 64px 0 28px; font-size: .95rem; }
+/* ========== Rodapé ========== */
+.wl-rod { padding: 72px 0 32px; font-size: .95rem; overflow: hidden; }
 .wl-rod__grade { display: grid; gap: 40px; }
-@media (min-width: 768px) { .wl-rod__grade { grid-template-columns: 1.4fr 1fr 1fr; } }
-.wl-rod__sobre p { color: var(--muted); margin-top: 16px; max-width: 30em; }
-.wl-rod h2 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 16px; }
-.wl-rod ul { list-style: none; display: grid; gap: 10px; }
-.wl-rod a { color: var(--text); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
-.wl-rod a:hover { color: var(--ink-brand); text-decoration: underline; }
-.wl-rod .wl-ico { width: 18px; height: 18px; color: var(--ink-brand); }
-.wl-redes { display: flex; gap: 8px; margin-top: 20px; list-style: none; }
-.wl-redes a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.wl-redes a:hover { border-color: var(--ink-brand); }
-.wl-rod__base { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--muted); font-size: .85rem; }
-.wl-rod__base a { color: var(--muted); text-decoration: underline; }
+@media (min-width: 768px) { .wl-rod__grade { grid-template-columns: 6fr 3fr 3fr; } }
+.wl-rod__sobre p { color: var(--muted); margin-top: 20px; max-width: 28em; }
+.wl-rod h2 { font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-bottom: 12px; margin-bottom: 8px; border-bottom: var(--hair); }
+.wl-rod ul li { border-bottom: var(--hair); }
+.wl-rod ul a, .wl-rod ul li > span { display: flex; gap: 10px; align-items: center; padding: 10px 0; color: var(--text); text-decoration: none; }
+.wl-rod ul a:hover { color: var(--ink-brand); }
+.wl-rod .wl-ico { width: 16px; height: 16px; color: var(--ink-brand); }
+.wl-redes { display: flex; gap: 8px; margin-top: 24px; }
+.wl-rod .wl-redes li { border: 0; }
+.wl-rod .wl-redes a { width: 44px; height: 44px; justify-content: center; padding: 0; border: var(--hair); }
+.wl-rod .wl-redes a:hover { border-color: var(--line-strong); }
+.wl-rod__marca { margin: 48px 0 0; font-size: clamp(3.5rem, 14.5vw, 13rem); font-weight: 600; letter-spacing: -.06em; line-height: 1; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px var(--line-strong); opacity: .22; user-select: none; }
+.wl-rod__base { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; margin-top: 24px; padding-top: 20px; border-top: var(--hair); font-family: var(--mono); font-size: .7rem; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+.wl-rod__base p { margin: 0; }
+.wl-rod__base a { color: var(--muted); }
 
-/* ---------- Barra do celular ---------- */
-.wl-barra { position: fixed; inset: auto 0 0; z-index: 40; display: flex; gap: 8px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s var(--ease); }
+/* ========== Barra do celular ========== */
+.wl-barra { position: fixed; inset: auto 0 0; z-index: 40; display: flex; background: var(--bg); border-top: 1px solid var(--line-strong); padding-bottom: env(safe-area-inset-bottom); transform: translateY(110%); transition: transform .4s var(--ease); }
 .wl-barra.is-visivel { transform: none; }
-.wl-barra .wl-btn { flex: 1; }
+.wl-barra .wl-btn { flex: 1; border-radius: 0; --h: 56px; }
+.wl-barra .wl-btn__t { flex: 1; justify-content: center; }
 @media (min-width: 1024px) { .wl-barra { display: none; } }
 @media (max-width: 1023.98px) { .wl-rod { padding-bottom: 96px; } }
 
-/* ---------- Pop-up do WhatsApp ---------- */
+/* ========== Pop-up do WhatsApp ========== */
 .wl-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; }
 .wl-modal[hidden] { display: none; }
-.wl-modal__fundo { position: absolute; inset: 0; background: rgb(5 5 10 / .6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.wl-modal__caixa { position: relative; width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 28px; border-radius: calc(var(--radius) + 4px); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 40px 80px -20px rgb(0 0 0 / .5); animation: wl-entrar .3s var(--ease); }
-.wl-modal__caixa h2 { font-size: 1.4rem; letter-spacing: -.02em; padding-right: 48px; display: flex; gap: 10px; align-items: center; }
-.wl-modal__caixa h2 .wl-ico { color: var(--wa); width: 28px; height: 28px; }
-.wl-modal__caixa > p { color: var(--muted); margin-top: 6px; }
-.wl-modal__fechar { position: absolute; top: 16px; right: 16px; }
-@keyframes wl-entrar { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.wl-modal__fundo { position: absolute; inset: 0; background: rgb(8 9 7 / .72); }
+.wl-modal__caixa { position: relative; width: min(480px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; background: var(--surface); border: 1px solid var(--line-strong); animation: wl-entrar .4s var(--ease); }
+.wl-modal__topo { display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 10px 20px; background: var(--wa); color: #fff; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+.wl-modal__topo .wl-icobtn { color: #fff; border-color: rgb(255 255 255 / .4); }
+.wl-modal__topo :focus-visible { outline-color: #fff; }
+.wl-modal__corpo { padding: 24px; }
+.wl-modal__corpo h2 { font-size: 1.6rem; letter-spacing: -.03em; }
+.wl-modal__corpo > p { color: var(--muted); margin-top: 6px; }
+@keyframes wl-entrar { from { opacity: 0; transform: translateY(16px); } }
 
-/* ---------- Animação de entrada ---------- */
-.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+/* ========== Entrada ao rolar ========== */
+.js .rv { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js .rv.is-visto { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } .wl-pulso { animation: none; } }
 
-/* ---------- Aviso (ex.: página de demonstração) ---------- */
-.wl-aviso { background: var(--text); color: var(--bg); text-align: center; font-size: .85rem; font-weight: 600; padding: 8px var(--gutter); }
+.wl-aviso { background: var(--text); color: var(--bg); text-align: center; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; padding: 8px var(--gutter); }
 .wl-aviso a { color: inherit; }
-
-@media print { .wl-cab, .wl-barra, .wl-modal, .wl-form-card { display: none !important; } }
+@media print { .wl-cab, .wl-barra, .wl-modal, .wl-ficha { display: none !important; } }
 
 /* Tema gerado por gerar-tema.mjs. Não edite à mão: rode o montador de novo.
    ok     5.18:1  Texto do botão sobre a marca (#FFFFFF sobre #5F7350)
    ok     6.31:1  Texto do botão sobre o hover (#FFFFFF sobre #546546)
    ok     4.58:1  Texto do botão sobre a 2ª cor (#FFFFFF sobre #697B5B)
-   ok     5.18:1  Marca como texto no tema claro (#5F7350 sobre #FFFFFF)
-   ok     4.56:1  Marca como texto sobre tom claro (#5F7350 sobre #EFF1EE)
-   ok     5.31:1  Marca como texto no tema escuro (#79896C sobre #09090D)
-   ok     4.89:1  Marca como texto sobre cartão escuro (#79896C sobre #14141B)
-   ok     4.56:1  Marca como texto sobre quadro tingido (#79896C sobre #1A1C1F)
+   ok     5.12:1  Marca como texto no tema claro (#5A6D4C sobre #F5F4EF)
+   ok     4.71:1  Marca como texto sobre linha clara (#5A6D4C sobre #ECEBE4)
+   ok     4.96:1  Marca como texto sobre tom claro (#5A6D4C sobre #EFF1EE)
+   ok     5.45:1  Marca como texto no tema escuro (#7C8C70 sobre #0B0C0A)
+   ok     4.89:1  Marca como texto sobre cartão escuro (#7C8C70 sobre #171A16)
+   ok     4.54:1  Marca como texto sobre quadro tingido (#7C8C70 sobre #1D211B)
    ok     3.87:1  Destaque sobre a marca (título grande) (#DCE0D9 sobre #5F7350)
    ok    18.46:1  Foco no tema claro (#11150E sobre #FFFFFF)
-   ok     5.31:1  Foco no tema escuro (#79896C sobre #09090D)
+   ok     5.45:1  Foco no tema escuro (#7C8C70 sobre #0B0C0A)
    ok     5.44:1  Texto do botão WhatsApp (#FFFFFF sobre #0B7A3B)
    Todos os pares passam na WCAG 2.2 AA.
 */
@@ -495,15 +485,15 @@ main:focus { outline: none; }
   --brand-deep: #2B3424;
   --brand-soft: #8F9D85;
   --brand-alt: #697B5B;
-  --ink-brand-light: #5F7350;
-  --ink-brand-dark: #79896C;
+  --ink-brand-light: #5A6D4C;
+  --ink-brand-dark: #7C8C70;
   --hl-on-brand: #DCE0D9;
   --focus-light: #11150E;
   --wa: #0B7A3B;
-  --radius: 16px;
+  --radius: 4px;
 }
 
-:root{--btn-radius:12px}</style>
+:root{--btn-radius:4px}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://cyberbridge.com.br/#organizacao","name":"Cyber Bridge","legalName":"Cyber Bridge","description":"A Cyber Bridge faz gestão estratégica e proativa de TI para empresas em crescimento: monitoramento, cibersegurança, redes, backup e consultoria, do diagnóstico ao suporte contínuo.","url":"https://cyberbridge.com.br/","email":"contato@cyberbridge.com","telephone":"+551636060376","areaServed":"Brasil","sameAs":["https://www.instagram.com/cyberbridgerp/","https://www.linkedin.com/company/cyberbridgestaoproativa"]},{"@type":"WebSite","@id":"https://cyberbridge.com.br/#site","url":"https://cyberbridge.com.br/","name":"Cyber Bridge","inLanguage":"pt-BR","publisher":{"@id":"https://cyberbridge.com.br/#organizacao"}},{"@type":"WebPage","@id":"https://cyberbridge.com.br/#pagina","url":"https://cyberbridge.com.br/","name":"Gestão de TI e cibersegurança para empresas | Cyber Bridge","description":"Gestão de TI proativa e cibersegurança para empresas: monitoramento, redes, backup e suporte contínuo para evitar paradas e proteger os seus dados.","isPartOf":{"@id":"https://cyberbridge.com.br/#site"},"inLanguage":"pt-BR"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://cyberbridge.com.br/"}]},{"@type":"Service","name":"Gestão de TI e cibersegurança","provider":{"@id":"https://cyberbridge.com.br/#organizacao"},"areaServed":"Brasil"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que é gestão de TI proativa?","acceptedAnswer":{"@type":"Answer","text":"É cuidar da tecnologia da empresa antes que ela dê problema: monitoramento contínuo e ações preventivas para reduzir falhas e paradas, em vez de só agir quando algo quebra."}},{"@type":"Question","name":"Quais serviços a Cyber Bridge oferece?","acceptedAnswer":{"@type":"Answer","text":"Gestão proativa de TI, cibersegurança avançada, redes e conectividade, backup e recuperação de desastres, gestão de vulnerabilidades e consultoria estratégica em TI."}},{"@type":"Question","name":"Como começa o atendimento?","acceptedAnswer":{"@type":"Answer","text":"Com um diagnóstico da sua estrutura de TI. A partir dele, montamos o plano, implementamos as soluções e seguimos com suporte contínuo."}},{"@type":"Question","name":"Para que tamanho de empresa é o serviço?","acceptedAnswer":{"@type":"Answer","text":"A Cyber Bridge atende empresas em crescimento que precisam de soluções de TI seguras, escaláveis e personalizadas."}},{"@type":"Question","name":"Já sou cliente. Como abro um chamado?","acceptedAnswer":{"@type":"Answer","text":"Pela central de atendimento, no botão \"Abrir chamado\" do menu."}}]}]}</script>
 </head>
 <body>
@@ -513,54 +503,57 @@ main:focus { outline: none; }
 <a class="wl-logo" href="/" aria-label="Cyber Bridge: página inicial"><img src="marca/logo-branco.png" alt="Cyber Bridge" width="213" height="34" class="wl-logo--mono"></a>
 <nav class="wl-nav" id="wl-nav" aria-label="Principal"><ul class="wl-nav__lista">
 <li class="wl-nav__item"><button class="wl-nav__abrir" type="button" aria-expanded="false" aria-controls="wl-sub-servicos">Serviços<svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
-<ul class="wl-sub wl-sub--largo" id="wl-sub-servicos"><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>Gestão proativa de TI<small>Monitoramento contínuo e prevenção de falhas</small></span></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span>Cibersegurança avançada<small>Firewall, detecção e resposta a incidentes</small></span></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg></span><span>Redes e conectividade<small>Redes seguras, rápidas e escaláveis</small></span></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span>Backup e recuperação<small>Dados protegidos e retorno rápido</small></span></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="m19 7-3 2M5 7l3 2M19 19l-3-2M5 19l3-2M20 13h-4M4 13h4M10 4l1 2M14 4l-1 2"/></svg></span><span>Gestão de vulnerabilidades<small>Testes de intrusão e correção de falhas</small></span></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24A2.5 2.5 0 0 0 14.5 2Z"/></svg></span><span>Consultoria estratégica<small>TI alinhada aos objetivos do negócio</small></span></a></li></ul></li>
+<ul class="wl-sub wl-sub--largo" id="wl-sub-servicos"><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>Gestão proativa de TI</span><small>Monitoramento contínuo e prevenção de falhas</small></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span>Cibersegurança avançada</span><small>Firewall, detecção e resposta a incidentes</small></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg></span><span>Redes e conectividade</span><small>Redes seguras, rápidas e escaláveis</small></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span>Backup e recuperação</span><small>Dados protegidos e retorno rápido</small></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="m19 7-3 2M5 7l3 2M19 19l-3-2M5 19l3-2M20 13h-4M4 13h4M10 4l1 2M14 4l-1 2"/></svg></span><span>Gestão de vulnerabilidades</span><small>Testes de intrusão e correção de falhas</small></a></li><li><a href="#servicos"><span class="wl-sub__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24A2.5 2.5 0 0 0 14.5 2Z"/></svg></span><span>Consultoria estratégica</span><small>TI alinhada aos objetivos do negócio</small></a></li></ul></li>
 <li class="wl-nav__item"><button class="wl-nav__abrir" type="button" aria-expanded="false" aria-controls="wl-sub-pagina">Nesta página<svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
 <ul class="wl-sub" id="wl-sub-pagina"><li><a href="#o-que-e"><span>O que é</span></a></li><li><a href="#servicos"><span>Serviços</span></a></li><li><a href="#comparativo"><span>Comparativo</span></a></li><li><a href="#como-funciona"><span>Como funciona</span></a></li><li><a href="#duvidas"><span>Dúvidas</span></a></li></ul></li>
-<li class="wl-nav__item"><a class="wl-nav__link" href="https://central.cyberbridge.com.br/" target="_blank" rel="noopener">Abrir chamado</a></li>
-<li class="wl-nav__cta"><a class="wl-btn wl-btn--brand wl-btn--sm wl-btn--lg" href="#contato" data-track="cta_click">Pedir diagnóstico</a></li>
+<li class="wl-nav__item"><a class="wl-nav__link" href="https://central.cyberbridge.com.br/" target="_blank" rel="noopener">Abrir chamado<svg class="wl-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg></a></li>
+<li class="wl-nav__cta"><a class="wl-btn wl-btn--brand " href="#contato" data-track="cta_click"><span class="wl-btn__t">Pedir diagnóstico</span><span class="wl-btn__ar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></li>
 </ul></nav>
 <div class="wl-cab__acoes">
 <button class="wl-icobtn" type="button" data-wl-tema aria-label="Trocar tema"><span class="wl-tema__sol"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><span class="wl-tema__lua"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
-<span class="wl-cab__cta"><a class="wl-btn wl-btn--brand wl-btn--sm " href="#contato" data-track="cta_click">Pedir diagnóstico</a></span>
+<span class="wl-cab__cta"><a class="wl-btn wl-btn--brand wl-btn--sm" href="#contato" data-track="cta_click"><span class="wl-btn__t">Pedir diagnóstico</span><span class="wl-btn__ar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></span>
 <button class="wl-icobtn wl-burger" id="wl-burger" type="button" aria-expanded="false" aria-controls="wl-nav" aria-label="Abrir menu"><svg class="wl-ico wl-ico--menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg style="display:none" class="wl-ico wl-ico--fechar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div></div></header>
 <main id="conteudo" tabindex="-1">
-<section class="wl-topo wl-fundo" id="topo" aria-labelledby="topo-t"><div class="wl-fundo__camada" style="--g1x:59%;--g1y:13%;--g2x:33%;--g2y:80%;--glow:0.3" aria-hidden="true"><svg class="wl-fundo__desenho" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="opacity:0.12"><path d="M0 0V520M67 0V520M134 0V520M201 0V520M268 0V520M335 0V520M402 0V520M469 0V520M536 0V520M603 0V520M670 0V520M737 0V520M804 0V520M871 0V520M938 0V520M1005 0V520M1072 0V520M1139 0V520M1206 0V520M1273 0V520M1340 0V520M0 0H1400M0 67H1400M0 134H1400M0 201H1400M0 268H1400M0 335H1400M0 402H1400M0 469H1400" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/><g fill="currentColor"><rect x="1005" y="201" width="67" height="67" opacity="0.4"/><rect x="402" y="335" width="67" height="67" opacity="0.7"/><rect x="268" y="201" width="67" height="67" opacity="0.6"/><rect x="1005" y="469" width="67" height="67" opacity="0.7"/><rect x="335" y="335" width="67" height="67" opacity="0.6"/><rect x="1005" y="201" width="67" height="67" opacity="0.5"/><rect x="1273" y="67" width="67" height="67" opacity="0.4"/></g></svg></div><div class="wl-wrap wl-topo__grade">
+<section class="wl-topo wl-fundo" id="topo" aria-labelledby="topo-t"><div class="wl-fundo__camada" style="--g1x:88%;--g1y:28%;--g2x:13%;--g2y:69%;--glow:0.16" aria-hidden="true"><svg class="wl-fundo__desenho" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="opacity:0.22"><path d="M0 0V520M41 0V520M82 0V520M123 0V520M164 0V520M205 0V520M246 0V520M287 0V520M328 0V520M369 0V520M410 0V520M451 0V520M492 0V520M533 0V520M574 0V520M615 0V520M656 0V520M697 0V520M738 0V520M779 0V520M820 0V520M861 0V520M902 0V520M943 0V520M984 0V520M1025 0V520M1066 0V520M1107 0V520M1148 0V520M1189 0V520M1230 0V520M1271 0V520M1312 0V520M1353 0V520M1394 0V520M0 0H1400M0 41H1400M0 82H1400M0 123H1400M0 164H1400M0 205H1400M0 246H1400M0 287H1400M0 328H1400M0 369H1400M0 410H1400M0 451H1400M0 492H1400" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/><g fill="currentColor"><rect x="902" y="205" width="41" height="41" opacity="0.6"/><rect x="1025" y="246" width="41" height="41" opacity="0.5"/><rect x="943" y="0" width="41" height="41" opacity="0.5"/><rect x="123" y="287" width="41" height="41" opacity="0.7"/><rect x="697" y="164" width="41" height="41" opacity="0.5"/><rect x="1312" y="0" width="41" height="41" opacity="0.5"/><rect x="1312" y="246" width="41" height="41" opacity="0.7"/><rect x="41" y="0" width="41" height="41" opacity="0.6"/><rect x="123" y="246" width="41" height="41" opacity="0.3"/></g></svg></div><div class="wl-wrap">
+<p class="wl-topo__selo"><span class="wl-pulso" aria-hidden="true"></span><span>Gestão de TI <strong>proativa</strong> para empresas em crescimento</span></p>
+<h1 id="topo-t">Gestão de TI que conecta sua empresa com <em class="wl-hl">segurança e inovação</em></h1>
+<div class="wl-topo__grade">
 <div>
-<p class="wl-selo"><span class="wl-selo__pt"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span>Gestão de TI <strong>proativa</strong> para empresas em crescimento</span></p>
-<h1 id="topo-t">Gestão de TI que conecta sua empresa com <span class="wl-hl">segurança e inovação</span></h1>
 <p class="wl-topo__lead">A Cyber Bridge cuida da <strong>gestão de TI</strong> da sua empresa de ponta a ponta: antecipa falhas, protege os seus dados e mantém a operação funcionando, para você focar no negócio.</p>
-<ul class="wl-beneficios"><li><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Monitoramento contínuo e ações preventivas</span></li><li><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Cibersegurança com detecção e resposta</span></li><li><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Backup e recuperação de desastres</span></li><li><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Diagnóstico, implementação e suporte</span></li></ul>
-<div class="wl-botoes"><a class="wl-btn wl-btn--brand wl-btn--lg" href="#contato" data-track="cta_click">Pedir diagnóstico<svg class="wl-ico wl-ico--seta" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="wl-btn wl-btn--ghost wl-btn--lg" href="https://wa.me/551636060376" target="_blank" rel="noopener nofollow" data-track="whatsapp_click"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45a9.4 9.4 0 0 1 6.68 2.77 9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45zm8.05-17.5A11.31 11.31 0 0 0 12.05.67C5.78.67.67 5.77.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.06-1.59a11.36 11.36 0 0 0 5.42 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05z"/></svg>Falar no WhatsApp</a></div>
+<ol class="wl-beneficios"><li><span>Monitoramento contínuo e ações preventivas</span></li><li><span>Cibersegurança com detecção e resposta</span></li><li><span>Backup e recuperação de desastres</span></li><li><span>Diagnóstico, implementação e suporte</span></li></ol>
+<div class="wl-botoes"><a class="wl-btn wl-btn--brand" href="#contato" data-track="cta_click"><span class="wl-btn__t">Pedir diagnóstico</span><span class="wl-btn__ar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="wl-btn wl-btn--linha" href="https://wa.me/551636060376" target="_blank" rel="noopener nofollow" data-track="whatsapp_click"><span class="wl-btn__t"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45a9.4 9.4 0 0 1 6.68 2.77 9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45zm8.05-17.5A11.31 11.31 0 0 0 12.05.67C5.78.67.67 5.77.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.06-1.59a11.36 11.36 0 0 0 5.42 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05z"/></svg>Falar no WhatsApp</span><span class="wl-btn__ar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg></span></a></div>
 <ul class="wl-provas"><li><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Segurança da informação</li><li><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>Continuidade do negócio</li><li><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>Atendimento consultivo</li></ul>
 </div>
-<div class="wl-form-card" id="contato">
+<div class="wl-ficha" id="contato">
+<p class="wl-ficha__topo" aria-hidden="true"><span>Diagnóstico de TI</span><span>Cyber Bridge</span></p>
+<div class="wl-ficha__corpo">
 <h2>Fale com um especialista em TI</h2>
 <p>Conte como está a TI da sua empresa. Um especialista responde para entender o seu cenário.</p>
 <form class="wl-form" data-wl-form method="post" action="#" novalidate>
 <div class="wl-campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required></div>
-<div class="wl-campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required></div>
-<div class="wl-campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" required inputmode="tel"></div>
+<div class="wl-form__dupla"><div class="wl-campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required></div><div class="wl-campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" required inputmode="tel"></div></div>
 <div class="wl-campo"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" placeholder="Nome da empresa" autocomplete="organization" required></div>
 <div class="wl-campo"><label for="f-computadores">Quantos computadores a empresa tem?</label><select id="f-computadores" name="computadores" required><option value="">Selecione</option><option>Até 10</option><option>De 11 a 50</option><option>De 51 a 200</option><option>Mais de 200</option></select></div>
 <div class="wl-campo"><label for="f-interesse">O que você precisa?</label><select id="f-interesse" name="interesse" required><option value="">Selecione</option><option>Gestão proativa de TI</option><option>Cibersegurança</option><option>Redes e conectividade</option><option>Backup e recuperação</option><option>Gestão de vulnerabilidades</option><option>Consultoria em TI</option><option>Ainda não sei</option></select></div>
 <input type="hidden" name="pagina" value="cyberbridge"><input type="hidden" name="lang" value="pt-BR">
 <div class="wl-isca" aria-hidden="true"><label for="f-confirm">Não preencha</label><input id="f-confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="wl-msg wl-msg--erro" role="alert" data-wl-erro hidden></div>
-<button class="wl-btn wl-btn--brand wl-btn--lg wl-btn--block" type="submit" data-track="form_submit">Quero um diagnóstico<svg class="wl-ico wl-ico--seta" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+<button class="wl-btn wl-btn--brand wl-btn--block" type="submit" data-track="form_submit"><span class="wl-btn__t">Quero um diagnóstico</span><span class="wl-btn__ar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
 <p class="wl-form__legal">Ao enviar, você concorda com a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
 </form>
+</div>
 <div class="wl-msg wl-msg--ok" role="status" tabindex="-1" data-wl-ok hidden>Recebemos o seu contato. Um especialista da Cyber Bridge vai falar com você.</div>
 </div>
-</div></section>
-<section class="wl-sec" id="o-que-e" aria-labelledby="o-que-e-t"><div class="wl-wrap"><div class="wl-def"><div class="wl-def__texto"><div class="wl-sec__cab rv"><span class="wl-etq">Sobre a Cyber Bridge</span><h2 id="o-que-e-t">O que é gestão de TI proativa?</h2></div><div class="rv"><p><strong>Gestão de TI proativa</strong> é cuidar da tecnologia da empresa antes que ela dê problema: monitorar, prevenir e corrigir falhas cedo, em vez de só agir quando algo para.</p><p>A Cyber Bridge é especializada em <strong>gestão estratégica e proativa de TI</strong> e atua como uma ponte entre a sua empresa e a excelência em tecnologia. O compromisso é com a <strong>eficiência operacional</strong>, a <strong>segurança da informação</strong> e a <strong>continuidade do seu negócio</strong>.</p><p>Nascemos para atender empresas em crescimento que precisam de <strong>soluções de TI seguras, escaláveis e personalizadas</strong>, com parceria contínua e redução de custos.</p></div></div>
-<div class="wl-resumo rv"><p class="wl-resumo__tit"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Em 30 segundos</p><dl><div><dt>O que fazemos</dt><dd>Gestão proativa de TI, cibersegurança, redes, backup e consultoria.</dd></div><div><dt>Para quem</dt><dd>Empresas em crescimento que dependem da TI para operar.</dd></div><div><dt>Como</dt><dd>Diagnóstico, implementação e suporte contínuo, de ponta a ponta.</dd></div><div><dt>Missão</dt><dd>Infraestrutura de TI com máxima eficiência, antecipando falhas e reduzindo paradas.</dd></div></dl></div></div></div></section>
-<section class="wl-sec wl-sec--alt" id="para-quem" aria-labelledby="para-quem-t"><div class="wl-wrap"><div class="wl-sec__cab rv"><span class="wl-etq">Para quem é</span><h2 id="para-quem-t">A sua empresa precisa de gestão de TI se…</h2></div><ul class="wl-sinais"><li class="wl-sinal rv"><span class="wl-ico-box wl-ico-box--sm"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><p>A operação para quando um computador, servidor ou a internet cai.</p></li><li class="wl-sinal rv"><span class="wl-ico-box wl-ico-box--sm"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><p>Você não sabe se a empresa está protegida contra ataques e vazamentos.</p></li><li class="wl-sinal rv"><span class="wl-ico-box wl-ico-box--sm"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><p>Ninguém testou se o backup realmente volta em caso de falha.</p></li><li class="wl-sinal rv"><span class="wl-ico-box wl-ico-box--sm"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><p>A TI só é lembrada quando alguma coisa quebra.</p></li><li class="wl-sinal rv"><span class="wl-ico-box wl-ico-box--sm"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><p>A empresa está crescendo e a estrutura de TI não acompanha.</p></li><li class="wl-sinal rv"><span class="wl-ico-box wl-ico-box--sm"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><p>Os custos com tecnologia sobem sem um plano claro por trás.</p></li></ul></div></section>
-<section class="wl-sec" id="servicos" aria-labelledby="servicos-t"><div class="wl-wrap"><div class="wl-sec__cab rv"><span class="wl-etq">Serviços</span><h2 id="servicos-t">Quais serviços de gestão de TI a Cyber Bridge oferece?</h2><p>Seis frentes que cobrem a TI da sua empresa, do dia a dia à estratégia.</p></div><div class="wl-cards"><article class="wl-card rv"><span class="wl-card__num" aria-hidden="true">01</span><span class="wl-ico-box"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Gestão proativa de TI</h3><p>Monitoramento contínuo e ações preventivas para garantir estabilidade, reduzir falhas e aumentar a produtividade da sua infraestrutura.</p></article><article class="wl-card rv"><span class="wl-card__num" aria-hidden="true">02</span><span class="wl-ico-box"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3>Cibersegurança avançada</h3><p>Segurança da informação completa, com firewall, detecção de ameaças e resposta a incidentes.</p></article><article class="wl-card rv"><span class="wl-card__num" aria-hidden="true">03</span><span class="wl-ico-box"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg></span><h3>Redes e conectividade</h3><p>Projeto e implantação de redes seguras, rápidas e escaláveis para conectar a operação em qualquer ambiente.</p></article><article class="wl-card rv"><span class="wl-card__num" aria-hidden="true">04</span><span class="wl-ico-box"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><h3>Backup e recuperação de desastres</h3><p>Backups automatizados e recuperação rápida para evitar perda de dados em falhas ou ataques.</p></article><article class="wl-card rv"><span class="wl-card__num" aria-hidden="true">05</span><span class="wl-ico-box"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="m19 7-3 2M5 7l3 2M19 19l-3-2M5 19l3-2M20 13h-4M4 13h4M10 4l1 2M14 4l-1 2"/></svg></span><h3>Gestão de vulnerabilidades</h3><p>Testes de intrusão e análises de segurança para achar e corrigir falhas antes que sejam exploradas.</p></article><article class="wl-card rv"><span class="wl-card__num" aria-hidden="true">06</span><span class="wl-ico-box"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24A2.5 2.5 0 0 0 14.5 2Z"/></svg></span><h3>Consultoria estratégica em TI</h3><p>Orientação personalizada para alinhar a infraestrutura de tecnologia aos objetivos do negócio.</p></article></div></div></section>
-<section class="wl-sec wl-sec--alt" id="comparativo" aria-labelledby="comparativo-t"><div class="wl-wrap"><div class="wl-sec__cab rv"><span class="wl-etq">Comparativo</span><h2 id="comparativo-t">Qual a diferença entre TI reativa e gestão de TI proativa?</h2><p>Na TI reativa, alguém é chamado depois que o problema aparece. Na gestão proativa, o problema é evitado ou resolvido antes de parar a empresa.</p></div><div class="wl-tabela-wrap rv"><table class="wl-tabela wl-tabela--comp"><caption>TI reativa comparada com a gestão de TI proativa da Cyber Bridge</caption><thead><tr><th scope="col">Ponto</th><th scope="col">TI reativa</th><th scope="col">Gestão proativa</th></tr></thead><tbody><tr><th scope="row">Quando age</th><td data-rotulo="TI reativa">Depois que a falha acontece</td><td data-rotulo="Gestão proativa">Antes, com monitoramento contínuo</td></tr><tr><th scope="row">Paradas</th><td data-rotulo="TI reativa">Frequentes e inesperadas</td><td data-rotulo="Gestão proativa">Menos paradas, com falhas antecipadas</td></tr><tr><th scope="row">Segurança</th><td data-rotulo="TI reativa">Corrige depois do incidente</td><td data-rotulo="Gestão proativa">Prevenção, detecção e resposta</td></tr><tr><th scope="row">Backup</th><td data-rotulo="TI reativa">Nem sempre testado</td><td data-rotulo="Gestão proativa">Automatizado, com plano de recuperação</td></tr><tr><th scope="row">Custos</th><td data-rotulo="TI reativa">Imprevisíveis, por emergência</td><td data-rotulo="Gestão proativa">Planejados, com foco em redução de custos</td></tr></tbody></table></div></div></section>
-<section class="wl-sec wl-sec--escura" id="como-funciona" aria-labelledby="como-funciona-t"><div class="wl-wrap"><div class="wl-passos-grade"><div class="wl-sec__cab rv"><span class="wl-etq">Como funciona</span><h2 id="como-funciona-t">Como funciona a gestão de TI da Cyber Bridge?</h2><p>Atendimento de ponta a ponta, com uma abordagem consultiva e humanizada.</p><div class="wl-botoes"><a class="wl-btn wl-btn--brand wl-btn--lg" href="#contato" data-track="cta_click">Pedir diagnóstico<svg class="wl-ico wl-ico--seta" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div><ol class="wl-passos"><li class="wl-passo rv"><h3>Diagnóstico</h3><p>Levantamos como está a infraestrutura, a segurança e os riscos da sua empresa, e o que mais pesa no dia a dia.</p></li><li class="wl-passo rv"><h3>Plano sob medida</h3><p>Montamos as prioridades de acordo com os objetivos do negócio, com soluções seguras e escaláveis.</p></li><li class="wl-passo rv"><h3>Implementação</h3><p>Colocamos as soluções em prática: redes, segurança, backup e monitoramento.</p></li><li class="wl-passo rv"><h3>Suporte e melhoria contínua</h3><p>Acompanhamos a operação, antecipamos falhas e atendemos os chamados pela central de atendimento.</p></li></ol></div></div></section>
-<section class="wl-sec" id="duvidas" aria-labelledby="duvidas-t"><div class="wl-wrap"><div class="wl-sec__cab wl-sec__cab--centro rv"><span class="wl-etq">Dúvidas</span><h2 id="duvidas-t">Perguntas frequentes sobre gestão de TI</h2></div><div class="wl-faq"><details class="rv" open><summary><h3>O que é gestão de TI proativa?</h3><span class="wl-faq__mais"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="wl-faq__resp"><p>É cuidar da tecnologia da empresa antes que ela dê problema: monitoramento contínuo e ações preventivas para reduzir falhas e paradas, em vez de só agir quando algo quebra.</p></div></details><details class="rv"><summary><h3>Quais serviços a Cyber Bridge oferece?</h3><span class="wl-faq__mais"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="wl-faq__resp"><p>Gestão proativa de TI, cibersegurança avançada, redes e conectividade, backup e recuperação de desastres, gestão de vulnerabilidades e consultoria estratégica em TI.</p></div></details><details class="rv"><summary><h3>Como começa o atendimento?</h3><span class="wl-faq__mais"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="wl-faq__resp"><p>Com um diagnóstico da sua estrutura de TI. A partir dele, montamos o plano, implementamos as soluções e seguimos com suporte contínuo.</p></div></details><details class="rv"><summary><h3>Para que tamanho de empresa é o serviço?</h3><span class="wl-faq__mais"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="wl-faq__resp"><p>A Cyber Bridge atende empresas em crescimento que precisam de soluções de TI seguras, escaláveis e personalizadas.</p></div></details><details class="rv"><summary><h3>Já sou cliente. Como abro um chamado?</h3><span class="wl-faq__mais"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="wl-faq__resp"><p>Pela <a href="https://central.cyberbridge.com.br/" target="_blank" rel="noopener">central de atendimento</a>, no botão &quot;Abrir chamado&quot; do menu.</p></div></details></div></div></section>
-<section class="wl-chamada" id="chamada" aria-labelledby="chamada-t"><div class="wl-wrap"><div class="wl-chamada__caixa"><div class="wl-fundo__camada" style="--g1x:59%;--g1y:13%;--g2x:33%;--g2y:80%;--glow:0.3" aria-hidden="true"><svg class="wl-fundo__desenho" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="opacity:0.12"><path d="M0 0V520M67 0V520M134 0V520M201 0V520M268 0V520M335 0V520M402 0V520M469 0V520M536 0V520M603 0V520M670 0V520M737 0V520M804 0V520M871 0V520M938 0V520M1005 0V520M1072 0V520M1139 0V520M1206 0V520M1273 0V520M1340 0V520M0 0H1400M0 67H1400M0 134H1400M0 201H1400M0 268H1400M0 335H1400M0 402H1400M0 469H1400" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/><g fill="currentColor"><rect x="1005" y="201" width="67" height="67" opacity="0.4"/><rect x="402" y="335" width="67" height="67" opacity="0.7"/><rect x="268" y="201" width="67" height="67" opacity="0.6"/><rect x="1005" y="469" width="67" height="67" opacity="0.7"/><rect x="335" y="335" width="67" height="67" opacity="0.6"/><rect x="1005" y="201" width="67" height="67" opacity="0.5"/><rect x="1273" y="67" width="67" height="67" opacity="0.4"/></g></svg></div><h2 id="chamada-t">Pronto para ter uma TI que trabalha a favor do seu negócio?</h2><p>Fale com a Cyber Bridge e comece por um diagnóstico da sua estrutura de TI.</p><div class="wl-botoes"><a class="wl-btn wl-btn--brand wl-btn--lg" href="#contato" data-track="cta_click">Pedir diagnóstico<svg class="wl-ico wl-ico--seta" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="wl-btn wl-btn--ghost wl-btn--lg" href="https://wa.me/551636060376" target="_blank" rel="noopener nofollow" data-track="whatsapp_click"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45a9.4 9.4 0 0 1 6.68 2.77 9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45zm8.05-17.5A11.31 11.31 0 0 0 12.05.67C5.78.67.67 5.77.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.06-1.59a11.36 11.36 0 0 0 5.42 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05z"/></svg>Falar no WhatsApp</a></div></div></div></section>
+</div></div></section>
+<section class="wl-sec" id="o-que-e" aria-labelledby="o-que-e-t"><div class="wl-wrap"><div class="wl-sh rv"><p class="wl-sh__idx"><span>01</span>Sobre a Cyber Bridge</p><div class="wl-sh__main"><h2 id="o-que-e-t">O que é gestão de TI proativa?</h2></div></div><div class="wl-def"><div class="wl-def__txt rv"><p><strong>Gestão de TI proativa</strong> é cuidar da tecnologia da empresa antes que ela dê problema: monitorar, prevenir e corrigir falhas cedo, em vez de só agir quando algo para.</p><p>A Cyber Bridge é especializada em <strong>gestão estratégica e proativa de TI</strong> e atua como uma ponte entre a sua empresa e a excelência em tecnologia. O compromisso é com a <strong>eficiência operacional</strong>, a <strong>segurança da informação</strong> e a <strong>continuidade do seu negócio</strong>.</p><p>Nascemos para atender empresas em crescimento que precisam de <strong>soluções de TI seguras, escaláveis e personalizadas</strong>, com parceria contínua e redução de custos.</p></div>
+<div class="wl-spec rv"><p class="wl-spec__t"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Em 30 segundos</p><dl><div><dt>O que fazemos</dt><dd>Gestão proativa de TI, cibersegurança, redes, backup e consultoria.</dd></div><div><dt>Para quem</dt><dd>Empresas em crescimento que dependem da TI para operar.</dd></div><div><dt>Como</dt><dd>Diagnóstico, implementação e suporte contínuo, de ponta a ponta.</dd></div><div><dt>Missão</dt><dd>Infraestrutura de TI com máxima eficiência, antecipando falhas e reduzindo paradas.</dd></div></dl></div></div></div></section>
+<section class="wl-sec wl-sec--alt" id="para-quem" aria-labelledby="para-quem-t"><div class="wl-wrap"><div class="wl-sh rv"><p class="wl-sh__idx"><span>02</span>Para quem é</p><div class="wl-sh__main"><h2 id="para-quem-t">A sua empresa precisa de gestão de TI se…</h2></div></div><ul class="wl-sinais"><li class="rv"><span class="wl-sinais__n" aria-hidden="true">/01<svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><p>A operação para quando um computador, servidor ou a internet cai.</p></li><li class="rv"><span class="wl-sinais__n" aria-hidden="true">/02<svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><p>Você não sabe se a empresa está protegida contra ataques e vazamentos.</p></li><li class="rv"><span class="wl-sinais__n" aria-hidden="true">/03<svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><p>Ninguém testou se o backup realmente volta em caso de falha.</p></li><li class="rv"><span class="wl-sinais__n" aria-hidden="true">/04<svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><p>A TI só é lembrada quando alguma coisa quebra.</p></li><li class="rv"><span class="wl-sinais__n" aria-hidden="true">/05<svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><p>A empresa está crescendo e a estrutura de TI não acompanha.</p></li><li class="rv"><span class="wl-sinais__n" aria-hidden="true">/06<svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><p>Os custos com tecnologia sobem sem um plano claro por trás.</p></li></ul></div></section>
+<section class="wl-sec" id="servicos" aria-labelledby="servicos-t"><div class="wl-wrap"><div class="wl-sh rv"><p class="wl-sh__idx"><span>03</span>Serviços</p><div class="wl-sh__main"><h2 id="servicos-t">Quais serviços de gestão de TI a Cyber Bridge oferece?</h2><p>Seis frentes que cobrem a TI da sua empresa, do dia a dia à estratégia.</p></div></div><ol class="wl-lista"><li class="wl-linha rv"><span class="wl-linha__n" aria-hidden="true">01</span><h3>Gestão proativa de TI</h3><span class="wl-linha__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><p>Monitoramento contínuo e ações preventivas para garantir estabilidade, reduzir falhas e aumentar a produtividade da sua infraestrutura.</p></li><li class="wl-linha rv"><span class="wl-linha__n" aria-hidden="true">02</span><h3>Cibersegurança avançada</h3><span class="wl-linha__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><p>Segurança da informação completa, com firewall, detecção de ameaças e resposta a incidentes.</p></li><li class="wl-linha rv"><span class="wl-linha__n" aria-hidden="true">03</span><h3>Redes e conectividade</h3><span class="wl-linha__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg></span><p>Projeto e implantação de redes seguras, rápidas e escaláveis para conectar a operação em qualquer ambiente.</p></li><li class="wl-linha rv"><span class="wl-linha__n" aria-hidden="true">04</span><h3>Backup e recuperação de desastres</h3><span class="wl-linha__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><p>Backups automatizados e recuperação rápida para evitar perda de dados em falhas ou ataques.</p></li><li class="wl-linha rv"><span class="wl-linha__n" aria-hidden="true">05</span><h3>Gestão de vulnerabilidades</h3><span class="wl-linha__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="m19 7-3 2M5 7l3 2M19 19l-3-2M5 19l3-2M20 13h-4M4 13h4M10 4l1 2M14 4l-1 2"/></svg></span><p>Testes de intrusão e análises de segurança para achar e corrigir falhas antes que sejam exploradas.</p></li><li class="wl-linha rv"><span class="wl-linha__n" aria-hidden="true">06</span><h3>Consultoria estratégica em TI</h3><span class="wl-linha__ico"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24A2.5 2.5 0 0 0 14.5 2Z"/></svg></span><p>Orientação personalizada para alinhar a infraestrutura de tecnologia aos objetivos do negócio.</p></li></ol></div></section>
+<section class="wl-sec wl-sec--alt" id="comparativo" aria-labelledby="comparativo-t"><div class="wl-wrap"><div class="wl-sh rv"><p class="wl-sh__idx"><span>04</span>Comparativo</p><div class="wl-sh__main"><h2 id="comparativo-t">Qual a diferença entre TI reativa e gestão de TI proativa?</h2><p>Na TI reativa, alguém é chamado depois que o problema aparece. Na gestão proativa, o problema é evitado ou resolvido antes de parar a empresa.</p></div></div><div class="wl-tabela-wrap rv"><table class="wl-tabela wl-tabela--comp"><caption>TI reativa comparada com a gestão de TI proativa da Cyber Bridge</caption><thead><tr><th scope="col">Ponto</th><th scope="col">TI reativa</th><th scope="col">Gestão proativa</th></tr></thead><tbody><tr><th scope="row">Quando age</th><td data-rotulo="TI reativa">Depois que a falha acontece</td><td data-rotulo="Gestão proativa">Antes, com monitoramento contínuo</td></tr><tr><th scope="row">Paradas</th><td data-rotulo="TI reativa">Frequentes e inesperadas</td><td data-rotulo="Gestão proativa">Menos paradas, com falhas antecipadas</td></tr><tr><th scope="row">Segurança</th><td data-rotulo="TI reativa">Corrige depois do incidente</td><td data-rotulo="Gestão proativa">Prevenção, detecção e resposta</td></tr><tr><th scope="row">Backup</th><td data-rotulo="TI reativa">Nem sempre testado</td><td data-rotulo="Gestão proativa">Automatizado, com plano de recuperação</td></tr><tr><th scope="row">Custos</th><td data-rotulo="TI reativa">Imprevisíveis, por emergência</td><td data-rotulo="Gestão proativa">Planejados, com foco em redução de custos</td></tr></tbody></table></div></div></section>
+<section class="wl-sec wl-sec--inversa" id="como-funciona" aria-labelledby="como-funciona-t"><div class="wl-wrap"><div class="wl-sh rv"><p class="wl-sh__idx"><span>05</span>Como funciona</p><div class="wl-sh__main"><h2 id="como-funciona-t">Como funciona a gestão de TI da Cyber Bridge?</h2><p>Atendimento de ponta a ponta, com uma abordagem consultiva e humanizada.</p></div></div><ol class="wl-trilho"><li class="wl-etapa rv"><h3>Diagnóstico</h3><p>Levantamos como está a infraestrutura, a segurança e os riscos da sua empresa, e o que mais pesa no dia a dia.</p></li><li class="wl-etapa rv"><h3>Plano sob medida</h3><p>Montamos as prioridades de acordo com os objetivos do negócio, com soluções seguras e escaláveis.</p></li><li class="wl-etapa rv"><h3>Implementação</h3><p>Colocamos as soluções em prática: redes, segurança, backup e monitoramento.</p></li><li class="wl-etapa rv"><h3>Suporte e melhoria contínua</h3><p>Acompanhamos a operação, antecipamos falhas e atendemos os chamados pela central de atendimento.</p></li></ol><div class="wl-botoes"><a class="wl-btn wl-btn--linha" href="#contato" data-track="cta_click"><span class="wl-btn__t">Pedir diagnóstico</span><span class="wl-btn__ar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div></div></section>
+<section class="wl-sec" id="duvidas" aria-labelledby="duvidas-t"><div class="wl-wrap"><div class="wl-sh rv"><p class="wl-sh__idx"><span>06</span>Dúvidas</p><div class="wl-sh__main"><h2 id="duvidas-t">Perguntas frequentes sobre gestão de TI</h2></div></div><div class="wl-faq"><details class="rv" open><summary><span class="wl-faq__n" aria-hidden="true">01</span><h3>O que é gestão de TI proativa?</h3><span class="wl-faq__x" aria-hidden="true"></span></summary><div class="wl-faq__resp"><p>É cuidar da tecnologia da empresa antes que ela dê problema: monitoramento contínuo e ações preventivas para reduzir falhas e paradas, em vez de só agir quando algo quebra.</p></div></details><details class="rv"><summary><span class="wl-faq__n" aria-hidden="true">02</span><h3>Quais serviços a Cyber Bridge oferece?</h3><span class="wl-faq__x" aria-hidden="true"></span></summary><div class="wl-faq__resp"><p>Gestão proativa de TI, cibersegurança avançada, redes e conectividade, backup e recuperação de desastres, gestão de vulnerabilidades e consultoria estratégica em TI.</p></div></details><details class="rv"><summary><span class="wl-faq__n" aria-hidden="true">03</span><h3>Como começa o atendimento?</h3><span class="wl-faq__x" aria-hidden="true"></span></summary><div class="wl-faq__resp"><p>Com um diagnóstico da sua estrutura de TI. A partir dele, montamos o plano, implementamos as soluções e seguimos com suporte contínuo.</p></div></details><details class="rv"><summary><span class="wl-faq__n" aria-hidden="true">04</span><h3>Para que tamanho de empresa é o serviço?</h3><span class="wl-faq__x" aria-hidden="true"></span></summary><div class="wl-faq__resp"><p>A Cyber Bridge atende empresas em crescimento que precisam de soluções de TI seguras, escaláveis e personalizadas.</p></div></details><details class="rv"><summary><span class="wl-faq__n" aria-hidden="true">05</span><h3>Já sou cliente. Como abro um chamado?</h3><span class="wl-faq__x" aria-hidden="true"></span></summary><div class="wl-faq__resp"><p>Pela <a href="https://central.cyberbridge.com.br/" target="_blank" rel="noopener">central de atendimento</a>, no botão &quot;Abrir chamado&quot; do menu.</p></div></details></div></div></section>
+<section class="wl-final wl-fundo" id="chamada" aria-labelledby="chamada-t"><div class="wl-fundo__camada" style="--g1x:88%;--g1y:28%;--g2x:13%;--g2y:69%;--glow:0.16" aria-hidden="true"><svg class="wl-fundo__desenho" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="opacity:0.22"><path d="M0 0V520M41 0V520M82 0V520M123 0V520M164 0V520M205 0V520M246 0V520M287 0V520M328 0V520M369 0V520M410 0V520M451 0V520M492 0V520M533 0V520M574 0V520M615 0V520M656 0V520M697 0V520M738 0V520M779 0V520M820 0V520M861 0V520M902 0V520M943 0V520M984 0V520M1025 0V520M1066 0V520M1107 0V520M1148 0V520M1189 0V520M1230 0V520M1271 0V520M1312 0V520M1353 0V520M1394 0V520M0 0H1400M0 41H1400M0 82H1400M0 123H1400M0 164H1400M0 205H1400M0 246H1400M0 287H1400M0 328H1400M0 369H1400M0 410H1400M0 451H1400M0 492H1400" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/><g fill="currentColor"><rect x="902" y="205" width="41" height="41" opacity="0.6"/><rect x="1025" y="246" width="41" height="41" opacity="0.5"/><rect x="943" y="0" width="41" height="41" opacity="0.5"/><rect x="123" y="287" width="41" height="41" opacity="0.7"/><rect x="697" y="164" width="41" height="41" opacity="0.5"/><rect x="1312" y="0" width="41" height="41" opacity="0.5"/><rect x="1312" y="246" width="41" height="41" opacity="0.7"/><rect x="41" y="0" width="41" height="41" opacity="0.6"/><rect x="123" y="246" width="41" height="41" opacity="0.3"/></g></svg></div><div class="wl-wrap"><p class="wl-final__k">Próximo passo</p><h2 id="chamada-t">Pronto para ter uma TI que trabalha a favor do seu negócio?</h2><p>Fale com a Cyber Bridge e comece por um diagnóstico da sua estrutura de TI.</p><div class="wl-botoes"><a class="wl-btn wl-btn--brand" href="#contato" data-track="cta_click"><span class="wl-btn__t">Pedir diagnóstico</span><span class="wl-btn__ar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="wl-btn wl-btn--linha" href="https://wa.me/551636060376" target="_blank" rel="noopener nofollow" data-track="whatsapp_click"><span class="wl-btn__t"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45a9.4 9.4 0 0 1 6.68 2.77 9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45zm8.05-17.5A11.31 11.31 0 0 0 12.05.67C5.78.67.67 5.77.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.06-1.59a11.36 11.36 0 0 0 5.42 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05z"/></svg>Falar no WhatsApp</span><span class="wl-btn__ar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg></span></a></div></div></section>
 </main>
 <footer class="wl-rod"><div class="wl-wrap"><div class="wl-rod__grade">
 <div class="wl-rod__sobre"><a class="wl-logo" href="/" aria-label="Cyber Bridge: página inicial"><img src="marca/logo-branco.png" alt="Cyber Bridge" width="213" height="34" class="wl-logo--mono"></a><p>Gestão estratégica e proativa de TI: eficiência operacional, segurança da informação e continuidade do seu negócio.</p>
@@ -573,24 +566,24 @@ main:focus { outline: none; }
 </ul></div>
 <div><h2>Links rápidos</h2><ul><li><a href="https://central.cyberbridge.com.br/" target="_blank" rel="noopener">Abrir chamado</a></li><li><a href="/termos-de-servico/">Termos de Serviço</a></li><li><a href="/politica-de-privacidade/">Política de Privacidade</a></li></ul></div>
 </div>
+<p class="wl-rod__marca" aria-hidden="true">Cyber Bridge</p>
 <div class="wl-rod__base"><p>© 2026 Cyber Bridge. Todos os direitos reservados.</p><p><a href="/politica-de-privacidade/">Política de Privacidade</a></p></div>
 </div></footer>
-<aside class="wl-barra" aria-label="Atalhos de contato"><a class="wl-btn wl-btn--brand" href="#contato" data-track="cta_click">Pedir diagnóstico</a><a class="wl-btn wl-btn--wa" href="https://wa.me/551636060376" target="_blank" rel="noopener nofollow" data-track="whatsapp_click"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45a9.4 9.4 0 0 1 6.68 2.77 9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45zm8.05-17.5A11.31 11.31 0 0 0 12.05.67C5.78.67.67 5.77.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.06-1.59a11.36 11.36 0 0 0 5.42 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05z"/></svg>WhatsApp</a></aside>
+<aside class="wl-barra" aria-label="Atalhos de contato"><a class="wl-btn wl-btn--brand" href="#contato" data-track="cta_click"><span class="wl-btn__t">Pedir diagnóstico</span></a><a class="wl-btn wl-btn--wa" href="https://wa.me/551636060376" target="_blank" rel="noopener nofollow" data-track="whatsapp_click"><span class="wl-btn__t"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45a9.4 9.4 0 0 1 6.68 2.77 9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45zm8.05-17.5A11.31 11.31 0 0 0 12.05.67C5.78.67.67 5.77.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.06-1.59a11.36 11.36 0 0 0 5.42 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05z"/></svg>WhatsApp</span></a></aside>
 <div class="wl-modal" id="wl-wa" role="dialog" aria-modal="true" aria-labelledby="wl-wa-t" hidden data-msg="Olá! Sou {nome}, da {empresa}. Vim pelo site da Cyber Bridge e quero falar sobre a TI da minha empresa." data-msg-simples="Olá! Vim pelo site da Cyber Bridge e quero falar sobre a TI da minha empresa.">
 <div class="wl-modal__fundo" data-wl-fechar></div>
-<div class="wl-modal__caixa"><h2 id="wl-wa-t"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45a9.4 9.4 0 0 1 6.68 2.77 9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45zm8.05-17.5A11.31 11.31 0 0 0 12.05.67C5.78.67.67 5.77.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.06-1.59a11.36 11.36 0 0 0 5.42 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05z"/></svg>Falar no WhatsApp</h2><p>Deixe seus dados para a gente já saber com quem está falando.</p>
-<button class="wl-icobtn wl-modal__fechar" type="button" data-wl-fechar aria-label="Fechar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div class="wl-modal__caixa"><div class="wl-modal__topo"><span>WhatsApp · Cyber Bridge</span><button class="wl-icobtn" type="button" data-wl-fechar aria-label="Fechar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div class="wl-modal__corpo"><h2 id="wl-wa-t">Antes de abrir a conversa</h2><p>Deixe seus dados para a gente já saber com quem está falando.</p>
 <form class="wl-form" method="post" action="#" data-pagina="cyberbridge" novalidate>
 <div class="wl-campo"><label for="w-nome">Nome</label><input id="w-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required></div>
-<div class="wl-campo"><label for="w-email">E-mail</label><input id="w-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required></div>
-<div class="wl-campo"><label for="w-whatsapp">WhatsApp</label><input id="w-whatsapp" name="whatsapp" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" required inputmode="tel"></div>
+<div class="wl-form__dupla"><div class="wl-campo"><label for="w-email">E-mail</label><input id="w-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required></div><div class="wl-campo"><label for="w-whatsapp">WhatsApp</label><input id="w-whatsapp" name="whatsapp" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" required inputmode="tel"></div></div>
 <div class="wl-campo"><label for="w-empresa">Empresa</label><input id="w-empresa" name="empresa" type="text" placeholder="Nome da empresa" autocomplete="organization"></div>
 <div class="wl-isca" aria-hidden="true"><label for="w-confirm">Não preencha</label><input id="w-confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="wl-msg wl-msg--erro" role="alert" data-wl-erro hidden></div>
-<button class="wl-btn wl-btn--wa wl-btn--lg wl-btn--block" type="submit"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45a9.4 9.4 0 0 1 6.68 2.77 9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45zm8.05-17.5A11.31 11.31 0 0 0 12.05.67C5.78.67.67 5.77.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.06-1.59a11.36 11.36 0 0 0 5.42 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05z"/></svg>Abrir o WhatsApp</button>
+<button class="wl-btn wl-btn--wa wl-btn--block" type="submit"><span class="wl-btn__t"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45a9.4 9.4 0 0 1 6.68 2.77 9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45zm8.05-17.5A11.31 11.31 0 0 0 12.05.67C5.78.67.67 5.77.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.06-1.59a11.36 11.36 0 0 0 5.42 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05z"/></svg>Abrir o WhatsApp</span><span class="wl-btn__ar"><svg class="wl-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
 <p class="wl-form__legal">Ao continuar, você concorda com a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
-</form></div></div>
-<script>/* Núcleo white label · site.js · v1.0.0 · sem bibliotecas */
+</form></div></div></div>
+<script>/* Núcleo white label · site.js · v2.0.0 · sem bibliotecas */
 (function () {
   'use strict';
   var d = document, html = d.documentElement, w = window;

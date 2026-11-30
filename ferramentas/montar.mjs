@@ -59,9 +59,10 @@ export function montar(arquivoConfig) {
   const fundo = gerarFundo({ estilo, semente: t.fundo?.semente || m.nome, brilho: t.fundo?.brilho || 'suave', intensidade: t.fundo?.intensidade });
 
   // Fonte
-  const fonteArq = t.fonteArquivo ? caminhoArq(t.fonteArquivo) : join(NUCLEO, 'fonts', 'plus-jakarta-sans-latin-wght-normal.woff2');
+  const fonteArq = t.fonteArquivo ? caminhoArq(t.fonteArquivo) : join(NUCLEO, 'fonts', 'space-grotesk-latin-wght-normal.woff2');
   if (!existsSync(fonteArq)) throw new Error(`Fonte não encontrada: ${fonteArq}`);
-  const pesos = t.fontePesos || '200 800';
+  const pesos = t.fontePesos || '300 700';
+  const monoArq = join(NUCLEO, 'fonts', 'jetbrains-mono-latin-wght-normal.woff2');
 
   const css = readFileSync(join(NUCLEO, 'css', 'base.css'), 'utf8');
   const js = readFileSync(join(NUCLEO, 'js', 'site.js'), 'utf8');
@@ -85,6 +86,7 @@ export function montar(arquivoConfig) {
       return unico ? dataUri(abs) : destino;
     };
     const fonteUrl = unico ? dataUri(fonteArq) : `fonts/${basename(fonteArq)}`;
+    const monoUrl = unico ? dataUri(monoArq) : `fonts/${basename(monoArq)}`;
     const logoClaro = arq(m.logo, `marca/${m.logo && basename(m.logo)}`);
     const logoEscuro = arq(m.logoEscuro, `marca/${m.logoEscuro && basename(m.logoEscuro)}`);
     const favicon = arq(m.favicon || m.simbolo, `marca/${basename(m.favicon || m.simbolo || '')}`);
@@ -109,32 +111,37 @@ export function montar(arquivoConfig) {
     const menuServ = c.menu?.servicos || [];
     const nestaPagina = secoes.filter((s) => s.menu).map((s) => ({ nome: s.menu, url: `#${s.id || slug(s.menu)}` }));
     const cta = c.menu?.cta || (linkWa ? { texto: 'Falar no WhatsApp', url: linkWa } : null);
-    const btnCta = (extra = '') => cta ? `<a class="wl-btn wl-btn--brand wl-btn--sm ${extra}" ${attrsLink(cta.url)} data-track="cta_click">${esc(cta.texto)}</a>` : '';
+    // Botão: rótulo + célula da seta
+    const btn = (classe, url, texto, { track = 'cta_click', ico = '' } = {}) =>
+      `<a class="wl-btn ${classe}" ${attrsLink(url)} data-track="${track}"><span class="wl-btn__t">${ico}${esc(texto)}</span><span class="wl-btn__ar">${icone(externo(url) ? 'externo' : 'seta')}</span></a>`;
+    const btnCta = (extra = '') => cta ? btn(`wl-btn--brand ${extra}`, cta.url, cta.texto) : '';
     const sub = (idSub, rotulo, itens, largo) => `<li class="wl-nav__item"><button class="wl-nav__abrir" type="button" aria-expanded="false" aria-controls="${idSub}">${esc(rotulo)}${icone('chevron')}</button>
-<ul class="wl-sub${largo ? ' wl-sub--largo' : ''}" id="${idSub}">${itens.map((i) => `<li><a ${attrsLink(i.url)}${i.atual ? ' aria-current="page"' : ''}>${i.icone ? `<span class="wl-sub__ico">${icone(i.icone)}</span>` : ''}<span>${esc(i.nome)}${i.desc ? `<small>${esc(i.desc)}</small>` : ''}</span></a></li>`).join('')}</ul></li>`;
+<ul class="wl-sub${largo ? ' wl-sub--largo' : ''}" id="${idSub}">${itens.map((i) => `<li><a ${attrsLink(i.url)}${i.atual ? ' aria-current="page"' : ''}>${i.icone ? `<span class="wl-sub__ico">${icone(i.icone)}</span>` : ''}<span>${esc(i.nome)}</span>${i.desc ? `<small>${esc(i.desc)}</small>` : ''}</a></li>`).join('')}</ul></li>`;
     const cabecalho = `<header class="wl-cab"><div class="wl-wrap wl-cab__in">
 ${logo()}
 <nav class="wl-nav" id="wl-nav" aria-label="Principal"><ul class="wl-nav__lista">
 ${menuServ.length ? sub('wl-sub-servicos', 'Serviços', menuServ, true) : ''}
 ${nestaPagina.length ? sub('wl-sub-pagina', 'Nesta página', nestaPagina) : ''}
-${(c.menu?.links || []).map((l) => `<li class="wl-nav__item"><a class="wl-nav__link" ${attrsLink(l.url)}>${esc(l.nome)}</a></li>`).join('')}
-${cta ? `<li class="wl-nav__cta">${btnCta('wl-btn--lg')}</li>` : ''}
+${(c.menu?.links || []).map((l) => `<li class="wl-nav__item"><a class="wl-nav__link" ${attrsLink(l.url)}>${esc(l.nome)}${externo(l.url) ? icone('externo', { tamanho: 14 }) : ''}</a></li>`).join('')}
+${cta ? `<li class="wl-nav__cta">${btnCta()}</li>` : ''}
 </ul></nav>
 <div class="wl-cab__acoes">
 ${botaoTema ? `<button class="wl-icobtn" type="button" data-wl-tema aria-label="Trocar tema"><span class="wl-tema__sol">${icone('sol')}</span><span class="wl-tema__lua">${icone('lua')}</span></button>` : ''}
-<span class="wl-cab__cta">${btnCta()}</span>
+<span class="wl-cab__cta">${btnCta('wl-btn--sm')}</span>
 <button class="wl-icobtn wl-burger" id="wl-burger" type="button" aria-expanded="false" aria-controls="wl-nav" aria-label="Abrir menu">${icone('menu', { classe: 'wl-ico wl-ico--menu' })}${icone('fechar', { classe: 'wl-ico wl-ico--fechar' }).replace('<svg', '<svg style="display:none"')}</button>
 </div></div></header>`;
 
     // ---- seções ----
     const botao = (b, i = 0) => {
-      const est = b.estilo || (i === 0 ? 'brand' : 'ghost');
+      let est = b.estilo || (i === 0 ? 'brand' : 'linha');
+      if (est === 'ghost') est = 'linha';
       const ehWa = /wa\.me/.test(b.url) || b.url === 'whatsapp';
       const url = b.url === 'whatsapp' ? linkWa : b.url;
       if (!url) return '';
-      return `<a class="wl-btn wl-btn--${ehWa && est !== 'ghost' ? 'wa' : est} wl-btn--lg" ${attrsLink(url)} data-track="${ehWa ? 'whatsapp_click' : 'cta_click'}">${ehWa ? icone('whatsapp') : ''}${esc(b.texto)}${!ehWa && est === 'brand' ? icone('seta', { classe: 'wl-ico wl-ico--seta' }) : ''}</a>`;
+      return btn(`wl-btn--${ehWa && est !== 'linha' ? 'wa' : est}`, url, b.texto, { track: ehWa ? 'whatsapp_click' : 'cta_click', ico: ehWa ? icone('whatsapp') : '' });
     };
-    const cab = (s, centro) => (s.etiqueta || s.titulo) ? `<div class="wl-sec__cab${centro ? ' wl-sec__cab--centro' : ''} rv">${s.etiqueta ? `<span class="wl-etq">${esc(s.etiqueta)}</span>` : ''}${s.titulo ? `<h2 id="${s._id}-t">${fmt(s.titulo)}</h2>` : ''}${s.texto ? `<p>${fmt(s.texto)}</p>` : ''}</div>` : '';
+    const nn = (n) => String(n).padStart(2, '0');
+    const cab = (s, extra = '') => (s.etiqueta || s.titulo) ? `<div class="wl-sh rv"><p class="wl-sh__idx"><span>${nn(s._n)}</span>${esc(s.etiqueta || '')}</p><div class="wl-sh__main">${s.titulo ? `<h2 id="${s._id}-t">${fmt(s.titulo)}</h2>` : ''}${s.texto ? `<p>${fmt(s.texto)}</p>` : ''}${extra}</div></div>` : '';
     const secao = (s, corpo, extraClasse = '') => `<section class="wl-sec${s.fundo === 'alt' ? ' wl-sec--alt' : ''}${extraClasse}" id="${s._id}"${s.titulo ? ` aria-labelledby="${s._id}-t"` : ` aria-label="${esc(s.menu || s.tipo)}"`}><div class="wl-wrap">${corpo}</div></section>`;
     const camadaFundo = `<div class="wl-fundo__camada" style="${fundo.vars}" aria-hidden="true">${fundo.svg}</div>`;
 
@@ -150,69 +157,85 @@ ${botaoTema ? `<button class="wl-icobtn" type="button" data-wl-tema aria-label="
       { nome: 'email', rotulo: 'E-mail', tipo: 'email', autocomplete: 'email', placeholder: 'voce@empresa.com.br' },
       { nome: 'whatsapp', rotulo: 'WhatsApp', tipo: 'tel', autocomplete: 'tel', placeholder: '(00) 00000-0000' },
     ];
+    // Campos curtos lado a lado (e-mail + WhatsApp)
+    const camposHtml = (lista, prefixo) => {
+      const out = [];
+      for (let i = 0; i < lista.length; i++) {
+        if (lista[i].nome === 'email' && lista[i + 1]?.nome === 'whatsapp') { out.push(`<div class="wl-form__dupla">${campoHtml(lista[i], prefixo)}${campoHtml(lista[i + 1], prefixo)}</div>`); i++; }
+        else out.push(campoHtml(lista[i], prefixo));
+      }
+      return out.join('\n');
+    };
     const f = c.formulario || {};
     const privacidade = site.privacidade ? `<a ${attrsLink(site.privacidade)}>Política de Privacidade</a>` : 'Política de Privacidade';
     const isca = `<div class="wl-isca" aria-hidden="true"><label for="%id%-confirm">Não preencha</label><input id="%id%-confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off"></div>`;
+    const btnEnviar = (classe, texto, ico = '') => `<button class="wl-btn ${classe} wl-btn--block" type="submit"><span class="wl-btn__t">${ico}${esc(texto)}</span><span class="wl-btn__ar">${icone('seta')}</span></button>`;
 
     const SECOES = {
-      topo: (s) => `<section class="wl-topo wl-fundo" id="${s._id}" aria-labelledby="${s._id}-t">${camadaFundo}<div class="wl-wrap wl-topo__grade">
+      topo: (s) => `<section class="wl-topo wl-fundo" id="${s._id}" aria-labelledby="${s._id}-t">${camadaFundo}<div class="wl-wrap">
+${s.selo ? `<p class="wl-topo__selo"><span class="wl-pulso" aria-hidden="true"></span><span>${fmt(s.selo)}</span></p>` : ''}
+<h1 id="${s._id}-t">${esc(s.titulo)}${s.destaque ? ` <em class="wl-hl">${esc(s.destaque)}</em>` : ''}</h1>
+<div class="wl-topo__grade">
 <div>
-${s.selo ? `<p class="wl-selo"><span class="wl-selo__pt">${icone('check')}</span><span>${fmt(s.selo)}</span></p>` : ''}
-<h1 id="${s._id}-t">${esc(s.titulo)}${s.destaque ? ` <span class="wl-hl">${esc(s.destaque)}</span>` : ''}</h1>
 ${s.texto ? `<p class="wl-topo__lead">${fmt(s.texto)}</p>` : ''}
-${s.beneficios?.length ? `<ul class="wl-beneficios">${s.beneficios.map((b) => `<li>${icone('check')}<span>${fmt(b)}</span></li>`).join('')}</ul>` : ''}
+${s.beneficios?.length ? `<ol class="wl-beneficios">${s.beneficios.map((b) => `<li><span>${fmt(b)}</span></li>`).join('')}</ol>` : ''}
 ${s.botoes?.length ? `<div class="wl-botoes">${s.botoes.map(botao).join('')}</div>` : ''}
 ${s.provas?.length ? `<ul class="wl-provas">${s.provas.map((p) => `<li>${icone(p.icone || 'check-circulo')}${fmt(p.texto || p)}</li>`).join('')}</ul>` : ''}
 </div>
-<div class="wl-form-card" id="contato">
+<div class="wl-ficha" id="contato">
+<p class="wl-ficha__topo" aria-hidden="true"><span>${esc(f.etiqueta || 'Contato')}</span><span>${esc(m.nome)}</span></p>
+<div class="wl-ficha__corpo">
 <h2>${esc(f.titulo || 'Fale com um especialista')}</h2>
 ${f.subtitulo ? `<p>${fmt(f.subtitulo)}</p>` : ''}
 <form class="wl-form" data-wl-form method="post" action="${esc(f.acao || '#')}" novalidate>
-${[...CAMPOS_BASE, ...(f.campos || [])].map((x) => campoHtml(x, 'f')).join('\n')}
+${camposHtml([...CAMPOS_BASE, ...(f.campos || [])], 'f')}
 <input type="hidden" name="pagina" value="${esc(id)}"><input type="hidden" name="lang" value="${esc(site.idioma || 'pt-BR')}">
 ${isca.replace(/%id%/g, 'f')}
 <div class="wl-msg wl-msg--erro" role="alert" data-wl-erro hidden></div>
-<button class="wl-btn wl-btn--brand wl-btn--lg wl-btn--block" type="submit" data-track="form_submit">${esc(f.botao || 'Enviar')}${icone('seta', { classe: 'wl-ico wl-ico--seta' })}</button>
+${btnEnviar('wl-btn--brand', f.botao || 'Enviar').replace('type="submit"', 'type="submit" data-track="form_submit"')}
 <p class="wl-form__legal">Ao enviar, você concorda com a ${privacidade}.</p>
 </form>
+</div>
 <div class="wl-msg wl-msg--ok" role="status" tabindex="-1" data-wl-ok hidden>${fmt(f.sucesso || 'Recebemos o seu contato. Respondemos em breve.')}</div>
 </div>
-</div></section>`,
+</div></div></section>`,
 
       prova: (s) => secao(s, `${cab(s)}
 ${s.numeros?.length ? `<div class="wl-numeros rv">${s.numeros.map((n) => `<div class="wl-num"><strong>${esc(n.valor)}</strong><span>${fmt(n.rotulo)}</span>${n.fonte ? `<small>${esc(n.fonte)}</small>` : ''}</div>`).join('')}</div>` : ''}
 ${s.clientes?.length ? `<div class="wl-clientes rv"><p class="wl-clientes__titulo">${esc(s.clientesTitulo || 'Quem confia')}</p><div class="wl-marquee" id="${s._id}-mq"><ul>${[...s.clientes, ...s.clientes].map((x, i) => `<li${i >= s.clientes.length ? ' aria-hidden="true"' : ''}>${esc(x)}</li>`).join('')}</ul></div><button class="wl-icobtn" type="button" data-wl-pausa aria-controls="${s._id}-mq" aria-pressed="false" aria-label="Pausar animação dos clientes">${icone('pausa', { classe: 'wl-ico wl-ico--pausa' })}${icone('play', { classe: 'wl-ico wl-ico--play' }).replace('<svg', '<svg style="display:none"')}</button></div>` : ''}`),
 
-      definicao: (s) => secao(s, `<div class="wl-def"><div class="wl-def__texto">${cab({ ...s, texto: null })}<div class="rv">${(s.paragrafos || []).map((p) => `<p>${fmt(p)}</p>`).join('')}</div></div>
-${s.resumo ? `<div class="wl-resumo rv"><p class="wl-resumo__tit">${icone('relogio')}${esc(s.resumo.titulo || 'Em 30 segundos')}</p><dl>${s.resumo.itens.map((i) => `<div><dt>${esc(i.termo)}</dt><dd>${fmt(i.def)}</dd></div>`).join('')}</dl></div>` : ''}</div>`),
+      definicao: (s) => secao(s, `${cab({ ...s, texto: null })}<div class="wl-def"><div class="wl-def__txt rv">${(s.paragrafos || []).map((p) => `<p>${fmt(p)}</p>`).join('')}</div>
+${s.resumo ? `<div class="wl-spec rv"><p class="wl-spec__t">${icone('documento')}${esc(s.resumo.titulo || 'Em 30 segundos')}</p><dl>${s.resumo.itens.map((i) => `<div><dt>${esc(i.termo)}</dt><dd>${fmt(i.def)}</dd></div>`).join('')}</dl></div>` : ''}</div>`),
 
-      sinais: (s) => secao(s, `${cab(s)}<ul class="wl-sinais">${(s.itens || []).map((i) => `<li class="wl-sinal rv"><span class="wl-ico-box wl-ico-box--sm">${icone(i.icone || 'check')}</span><p>${fmt(i.texto)}</p></li>`).join('')}</ul>`),
+      sinais: (s) => secao(s, `${cab(s)}<ul class="wl-sinais">${(s.itens || []).map((i, n) => `<li class="rv"><span class="wl-sinais__n" aria-hidden="true">/${nn(n + 1)}${icone(i.icone || 'check')}</span><p>${fmt(i.texto)}</p></li>`).join('')}</ul>`),
 
-      cartoes: (s) => secao(s, `${cab(s)}<div class="wl-cards">${(s.itens || []).map((i, n) => `<article class="wl-card rv">${s.numerar ? `<span class="wl-card__num" aria-hidden="true">${String(n + 1).padStart(2, '0')}</span>` : ''}<span class="wl-ico-box">${icone(i.icone || 'check')}</span><h3>${esc(i.titulo)}</h3><p>${fmt(i.texto)}</p>${i.link ? `<a class="wl-card__link" ${attrsLink(i.link.url)}>${esc(i.link.texto)}${icone('seta')}</a>` : ''}</article>`).join('')}</div>`),
+      cartoes: (s) => secao(s, `${cab(s)}<ol class="wl-lista">${(s.itens || []).map((i, n) => `<li class="wl-linha rv"><span class="wl-linha__n" aria-hidden="true">${nn(n + 1)}</span><h3>${i.link ? `<a ${attrsLink(i.link.url)}>${esc(i.titulo)}</a>` : esc(i.titulo)}</h3><span class="wl-linha__ico">${icone(i.icone || 'check')}</span><p>${fmt(i.texto)}</p></li>`).join('')}</ol>`),
 
       tabela: (s) => secao(s, `${cab(s)}<div class="wl-tabela-wrap rv"><table class="wl-tabela${s.comparativo ? ' wl-tabela--comp' : ''}">${s.legenda ? `<caption>${esc(s.legenda)}</caption>` : ''}<thead><tr>${s.colunas.map((col) => `<th scope="col">${esc(col)}</th>`).join('')}</tr></thead><tbody>${s.linhas.map((l) => `<tr>${l.map((cel, i) => i === 0 ? `<th scope="row">${fmt(cel)}</th>` : `<td data-rotulo="${esc(s.colunas[i])}">${fmt(cel)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`),
 
-      passos: (s) => secao(s, `<div class="wl-passos-grade">${cab(s).replace('</div>', `${s.botao ? `<div class="wl-botoes">${botao(s.botao)}</div>` : ''}</div>`)}<ol class="wl-passos">${(s.itens || []).map((i) => `<li class="wl-passo rv"><h3>${esc(i.titulo)}</h3><p>${fmt(i.texto)}</p>${i.prazo ? `<span class="wl-passo__prazo">${icone('relogio')}${esc(i.prazo)}</span>` : ''}</li>`).join('')}</ol></div>`, ' wl-sec--escura'),
+      passos: (s) => secao(s, `${cab(s)}<ol class="wl-trilho">${(s.itens || []).map((i) => `<li class="wl-etapa rv"><h3>${esc(i.titulo)}</h3><p>${fmt(i.texto)}</p>${i.prazo ? `<span class="wl-etapa__prazo">${icone('relogio')}${esc(i.prazo)}</span>` : ''}</li>`).join('')}</ol>${s.botao ? `<div class="wl-botoes">${botao({ ...s.botao, estilo: 'linha' })}</div>` : ''}`, ' wl-sec--inversa'),
 
       pessoas: (s) => secao(s, `${cab(s)}<div class="wl-pessoas">${(s.itens || []).map((p) => {
         const foto = p.foto ? arq(p.foto, `fotos/${basename(p.foto)}`) : null;
-        return `<article class="wl-pessoa rv">${foto ? `<img class="wl-pessoa__foto" src="${foto}" alt="" width="72" height="72" loading="lazy">` : `<span class="wl-pessoa__foto">${icone('usuario')}</span>`}<h3>${esc(p.nome)}</h3><p class="wl-pessoa__cargo">${esc(p.cargo)}</p>${p.tags?.length ? `<ul class="wl-tags">${p.tags.map((t2) => `<li>${esc(t2)}</li>`).join('')}</ul>` : ''}<p>${fmt(p.texto || '')}</p>${p.linkedin ? `<a ${attrsLink(p.linkedin)}>LinkedIn de ${esc(p.nome)}</a>` : ''}</article>`;
+        return `<article class="wl-pessoa rv">${foto ? `<img class="wl-pessoa__foto" src="${foto}" alt="" width="88" height="88" loading="lazy">` : `<span class="wl-pessoa__foto">${icone('usuario')}</span>`}<h3>${esc(p.nome)}</h3><p class="wl-pessoa__cargo">${esc(p.cargo)}</p>${p.tags?.length ? `<ul class="wl-tags">${p.tags.map((t2) => `<li>${esc(t2)}</li>`).join('')}</ul>` : ''}<p>${fmt(p.texto || '')}</p>${p.linkedin ? `<a ${attrsLink(p.linkedin)}>LinkedIn de ${esc(p.nome)}</a>` : ''}</article>`;
       }).join('')}</div>`),
 
-      preco: (s) => secao(s, `${cab(s)}<div class="wl-preco"><ul class="wl-fatores">${(s.fatores || []).map((x) => `<li class="rv"><span class="wl-ico-box wl-ico-box--sm">${icone(x.icone || 'cifrao')}</span><div><strong>${esc(x.titulo)}</strong><span>${fmt(x.texto)}</span></div></li>`).join('')}</ul>${s.faixa ? `<div class="wl-faixa rv"><p>${esc(s.faixa.rotulo || 'Investimento')}</p><p class="wl-faixa__valor">${esc(s.faixa.valor)}</p>${s.faixa.texto ? `<p>${fmt(s.faixa.texto)}</p>` : ''}${s.faixa.botao ? `<a class="wl-btn wl-btn--lg" ${attrsLink(s.faixa.botao.url === 'whatsapp' ? linkWa : s.faixa.botao.url)} data-track="cta_click">${esc(s.faixa.botao.texto)}</a>` : ''}</div>` : ''}</div>`),
+      preco: (s) => secao(s, `${cab(s)}<div class="wl-preco"><ul class="wl-fatores">${(s.fatores || []).map((x) => `<li class="rv">${icone(x.icone || 'cifrao')}<div><strong>${esc(x.titulo)}</strong><span>${fmt(x.texto)}</span></div></li>`).join('')}</ul>${s.faixa ? `<div class="wl-faixa rv"><p class="wl-faixa__rot">${esc(s.faixa.rotulo || 'Investimento')}</p><p class="wl-faixa__valor">${esc(s.faixa.valor)}</p>${s.faixa.texto ? `<p>${fmt(s.faixa.texto)}</p>` : ''}${s.faixa.botao ? btn('', s.faixa.botao.url === 'whatsapp' ? linkWa : s.faixa.botao.url, s.faixa.botao.texto) : ''}</div>` : ''}</div>`),
 
-      faq: (s) => secao(s, `${cab(s, true)}<div class="wl-faq">${(s.itens || []).map((q, i) => `<details class="rv"${i === 0 ? ' open' : ''}><summary><h3>${esc(q.pergunta)}</h3><span class="wl-faq__mais">${icone('chevron')}</span></summary><div class="wl-faq__resp"><p>${fmt(q.resposta)}</p></div></details>`).join('')}</div>`),
+      faq: (s) => secao(s, `${cab(s)}<div class="wl-faq">${(s.itens || []).map((q, i) => `<details class="rv"${i === 0 ? ' open' : ''}><summary><span class="wl-faq__n" aria-hidden="true">${nn(i + 1)}</span><h3>${esc(q.pergunta)}</h3><span class="wl-faq__x" aria-hidden="true"></span></summary><div class="wl-faq__resp"><p>${fmt(q.resposta)}</p></div></details>`).join('')}</div>`),
 
-      chamada: (s) => `<section class="wl-chamada" id="${s._id}" aria-labelledby="${s._id}-t"><div class="wl-wrap"><div class="wl-chamada__caixa">${camadaFundo}<h2 id="${s._id}-t">${fmt(s.titulo)}</h2>${s.texto ? `<p>${fmt(s.texto)}</p>` : ''}${s.botoes?.length ? `<div class="wl-botoes">${s.botoes.map((b, i) => botao(b.url === 'whatsapp' || /wa\.me/.test(b.url) ? b : { ...b, estilo: b.estilo || (i ? 'ghost' : 'brand') }, i)).join('')}</div>` : ''}</div></div></section>`,
+      chamada: (s) => `<section class="wl-final wl-fundo" id="${s._id}" aria-labelledby="${s._id}-t">${camadaFundo}<div class="wl-wrap"><p class="wl-final__k">${esc(s.etiqueta || 'Próximo passo')}</p><h2 id="${s._id}-t">${fmt(s.titulo)}</h2>${s.texto ? `<p>${fmt(s.texto)}</p>` : ''}${s.botoes?.length ? `<div class="wl-botoes">${s.botoes.map((b, i) => botao({ ...b, estilo: i === 0 ? 'brand' : 'linha' }, i)).join('')}</div>` : ''}</div></section>`,
     };
 
     const usados = new Set();
+    let num = 0;
     const corpo = secoes.map((s) => {
       if (!SECOES[s.tipo]) throw new Error(`Tipo de seção desconhecido: ${s.tipo}`);
       let base = s.id || (s.menu ? slug(s.menu) : s.tipo), idS = base, k = 2;
       while (usados.has(idS)) idS = `${base}-${k++}`;
       usados.add(idS);
-      return SECOES[s.tipo]({ ...s, _id: idS });
+      if (s.tipo !== 'topo' && s.tipo !== 'chamada' && (s.etiqueta || s.titulo)) num++;
+      return SECOES[s.tipo]({ ...s, _id: idS, _n: num });
     }).join('\n');
 
     // ---- rodapé ----
@@ -225,26 +248,28 @@ ${redes.length ? `<ul class="wl-redes">${redes.map(([r, u]) => `<li><a ${attrsLi
 ${linkWa ? `<li><a ${attrsLink(linkWa)} data-track="whatsapp_click">${icone('whatsapp')}WhatsApp</a></li>` : ''}
 ${ct.telefone ? `<li><a href="tel:+${esc(String(ct.telefone).replace(/\D/g, ''))}">${icone('telefone')}${esc(ct.telefoneExibido || ct.telefone)}</a></li>` : ''}
 ${ct.email ? `<li><a href="mailto:${esc(ct.email)}">${icone('email')}${esc(ct.email)}</a></li>` : ''}
-${ct.cidade ? `<li><span>${icone('mapa')} ${esc(ct.cidade)}</span></li>` : ''}
+${ct.cidade ? `<li><span>${icone('mapa')}${esc(ct.cidade)}</span></li>` : ''}
 </ul></div>
 <div><h2>${esc(c.rodape?.tituloLinks || 'Links')}</h2><ul>${(c.rodape?.links || []).map((l) => `<li><a ${attrsLink(l.url)}>${esc(l.nome)}</a></li>`).join('')}</ul></div>
 </div>
+<p class="wl-rod__marca" aria-hidden="true">${esc(m.nome)}</p>
 <div class="wl-rod__base"><p>© ${new Date().getFullYear()} ${esc(m.razaoSocial || m.nome)}${ct.cnpj ? ` · CNPJ ${esc(ct.cnpj)}` : ''}. Todos os direitos reservados.</p>${site.privacidade ? `<p><a ${attrsLink(site.privacidade)}>Política de Privacidade</a></p>` : ''}</div>
 </div></footer>`;
 
     // ---- barra do celular e pop-up ----
-    const barra = linkWa || cta ? `<aside class="wl-barra" aria-label="Atalhos de contato">${cta && cta.url !== linkWa ? `<a class="wl-btn wl-btn--brand" ${attrsLink(cta.url)} data-track="cta_click">${esc(cta.texto)}</a>` : `<a class="wl-btn wl-btn--brand" href="#contato" data-track="cta_click">${esc(f.botaoCurto || 'Pedir contato')}</a>`}${linkWa ? `<a class="wl-btn wl-btn--wa" ${attrsLink(linkWa)} data-track="whatsapp_click">${icone('whatsapp')}WhatsApp</a>` : ''}</aside>` : '';
+    const barraCta = cta && cta.url !== linkWa ? cta : { texto: f.botaoCurto || 'Pedir contato', url: '#contato' };
+    const barra = linkWa || cta ? `<aside class="wl-barra" aria-label="Atalhos de contato"><a class="wl-btn wl-btn--brand" ${attrsLink(barraCta.url)} data-track="cta_click"><span class="wl-btn__t">${esc(barraCta.texto)}</span></a>${linkWa ? `<a class="wl-btn wl-btn--wa" ${attrsLink(linkWa)} data-track="whatsapp_click"><span class="wl-btn__t">${icone('whatsapp')}WhatsApp</span></a>` : ''}</aside>` : '';
     const popup = linkWa && wa.popup !== false ? `<div class="wl-modal" id="wl-wa" role="dialog" aria-modal="true" aria-labelledby="wl-wa-t" hidden data-msg="${esc(wa.mensagem || 'Olá! Sou {nome}, da {empresa}. Vim pelo site e quero saber mais.')}" data-msg-simples="${esc(wa.mensagemSimples || 'Olá! Vim pelo site e quero saber mais.')}">
 <div class="wl-modal__fundo" data-wl-fechar></div>
-<div class="wl-modal__caixa"><h2 id="wl-wa-t">${icone('whatsapp')}Falar no WhatsApp</h2><p>Deixe seus dados para a gente já saber com quem está falando.</p>
-<button class="wl-icobtn wl-modal__fechar" type="button" data-wl-fechar aria-label="Fechar">${icone('fechar')}</button>
+<div class="wl-modal__caixa"><div class="wl-modal__topo"><span>WhatsApp · ${esc(m.nome)}</span><button class="wl-icobtn" type="button" data-wl-fechar aria-label="Fechar">${icone('fechar')}</button></div>
+<div class="wl-modal__corpo"><h2 id="wl-wa-t">Antes de abrir a conversa</h2><p>Deixe seus dados para a gente já saber com quem está falando.</p>
 <form class="wl-form" method="post" action="${esc(f.acao || '#')}" data-pagina="${esc(id)}" novalidate>
-${[...CAMPOS_BASE, { nome: 'empresa', rotulo: 'Empresa', tipo: 'text', autocomplete: 'organization', placeholder: 'Nome da empresa', obrigatorio: false }].map((x) => campoHtml(x, 'w')).join('\n')}
+${camposHtml([...CAMPOS_BASE, { nome: 'empresa', rotulo: 'Empresa', tipo: 'text', autocomplete: 'organization', placeholder: 'Nome da empresa', obrigatorio: false }], 'w')}
 ${isca.replace(/%id%/g, 'w')}
 <div class="wl-msg wl-msg--erro" role="alert" data-wl-erro hidden></div>
-<button class="wl-btn wl-btn--wa wl-btn--lg wl-btn--block" type="submit">${icone('whatsapp')}Abrir o WhatsApp</button>
+${btnEnviar('wl-btn--wa', 'Abrir o WhatsApp', icone('whatsapp'))}
 <p class="wl-form__legal">Ao continuar, você concorda com a ${privacidade}.</p>
-</form></div></div>` : '';
+</form></div></div></div>` : '';
 
     // ---- dados estruturados ----
     const faqs = secoes.filter((s) => s.tipo === 'faq').flatMap((s) => s.itens || []);
@@ -288,6 +313,7 @@ ${favicon ? `<link rel="icon" href="${favicon}"${(m.favicon || m.simbolo || '').
 ${unico ? '' : `<link rel="preload" href="${fonteUrl}" as="font" type="font/woff2" crossorigin>`}
 <script>${scriptTema}</script>
 <style>@font-face{font-family:'Marca';src:url(${unico ? fonteUrl : `'${fonteUrl}'`}) format('woff2');font-weight:${esc(pesos)};font-style:normal;font-display:swap}
+@font-face{font-family:'MarcaMono';src:url(${unico ? monoUrl : `'${monoUrl}'`}) format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
 ${css}
 ${tema.css}
 ${cssForma(t.forma)}</style>
@@ -315,6 +341,7 @@ ${popup}
   mkdirSync(join(dist, 'fonts'), { recursive: true });
   writeFileSync(join(dist, 'index.html'), html('dist'));
   copyFileSync(fonteArq, join(dist, 'fonts', basename(fonteArq)));
+  copyFileSync(monoArq, join(dist, 'fonts', basename(monoArq)));
   for (const p of [m.logo, m.logoEscuro, m.favicon || m.simbolo].filter(Boolean)) {
     const abs = caminhoArq(p);
     if (existsSync(abs)) { mkdirSync(join(dist, 'marca'), { recursive: true }); copyFileSync(abs, join(dist, 'marca', basename(p))); }

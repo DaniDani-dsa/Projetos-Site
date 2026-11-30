@@ -1,4 +1,4 @@
-/* Núcleo white label · site.js · v1.0.0 · sem bibliotecas */
+/* Núcleo white label · site.js · v2.0.0 · sem bibliotecas */
 (function () {
   'use strict';
   var d = document, html = d.documentElement, w = window;
