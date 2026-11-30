@@ -1,0 +1,16 @@
+{
+  "name": "kit-white-label",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Núcleo de sites white label: componentes, temas por cliente, montador de páginas e testes.",
+  "type": "module",
+  "scripts": {
+    "tema": "node ferramentas/gerar-tema.mjs",
+    "montar": "node ferramentas/montar.mjs",
+    "testar": "node ferramentas/testes/testar.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.48.0"
+  }
+}

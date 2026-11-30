@@ -1,0 +1,31 @@
+/* Tema gerado por gerar-tema.mjs. Não edite à mão: rode o montador de novo.
+   ok     5.18:1  Texto do botão sobre a marca (#FFFFFF sobre #5F7350)
+   ok     6.31:1  Texto do botão sobre o hover (#FFFFFF sobre #546546)
+   ok     4.58:1  Texto do botão sobre a 2ª cor (#FFFFFF sobre #697B5B)
+   ok     5.18:1  Marca como texto no tema claro (#5F7350 sobre #FFFFFF)
+   ok     4.56:1  Marca como texto sobre tom claro (#5F7350 sobre #EFF1EE)
+   ok     5.31:1  Marca como texto no tema escuro (#79896C sobre #09090D)
+   ok     4.89:1  Marca como texto sobre cartão escuro (#79896C sobre #14141B)
+   ok     4.56:1  Marca como texto sobre quadro tingido (#79896C sobre #1A1C1F)
+   ok     3.87:1  Destaque sobre a marca (título grande) (#DCE0D9 sobre #5F7350)
+   ok    18.46:1  Foco no tema claro (#11150E sobre #FFFFFF)
+   ok     5.31:1  Foco no tema escuro (#79896C sobre #09090D)
+   ok     5.44:1  Texto do botão WhatsApp (#FFFFFF sobre #0B7A3B)
+   Todos os pares passam na WCAG 2.2 AA.
+*/
+:root {
+  --brand: #5F7350;
+  --brand-btn: #5F7350;
+  --on-brand: #FFFFFF;
+  --brand-hover: #546546;
+  --brand-strong: #4A5A3E;
+  --brand-deep: #2B3424;
+  --brand-soft: #8F9D85;
+  --brand-alt: #697B5B;
+  --ink-brand-light: #5F7350;
+  --ink-brand-dark: #79896C;
+  --hl-on-brand: #DCE0D9;
+  --focus-light: #11150E;
+  --wa: #0B7A3B;
+  --radius: 16px;
+}

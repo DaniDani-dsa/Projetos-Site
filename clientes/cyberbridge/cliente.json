@@ -1,0 +1,227 @@
+{
+  "marca": {
+    "nome": "Cyber Bridge",
+    "segmento": "tecnologia da informação, gestão de TI e cibersegurança",
+    "logoTexto": ["Cyber", "Bridge"],
+    "logoEscuro": "marca/logo-branco.png",
+    "logoLargura": 213,
+    "simbolo": "marca/simbolo.svg",
+    "icone": "escudo",
+    "slogan": "Conectando sua empresa com segurança e inovação",
+    "descricao": "A Cyber Bridge faz **gestão estratégica e proativa de TI** para empresas em crescimento: monitoramento, cibersegurança, redes, backup e consultoria, do diagnóstico ao suporte contínuo.",
+    "razaoSocial": "Cyber Bridge"
+  },
+  "tema": {
+    "cor": "#5F7350",
+    "padrao": "escuro",
+    "botaoTema": true,
+    "raio": 16,
+    "forma": "arredondado",
+    "fundo": { "estilo": "grade", "semente": "Cyber Bridge", "brilho": "forte" }
+  },
+  "site": {
+    "url": "https://cyberbridge.com.br",
+    "idioma": "pt-BR",
+    "privacidade": "/politica-de-privacidade/",
+    "areaAtendida": "Brasil"
+  },
+  "contato": {
+    "whatsapp": "551636060376",
+    "telefone": "551636060376",
+    "telefoneExibido": "(16) 3606-0376",
+    "email": "contato@cyberbridge.com",
+    "cidade": "",
+    "cnpj": ""
+  },
+  "redes": {
+    "instagram": "https://www.instagram.com/cyberbridgerp/",
+    "linkedin": "https://www.linkedin.com/company/cyberbridgestaoproativa"
+  },
+  "whatsapp": {
+    "mensagem": "Olá! Sou {nome}, da {empresa}. Vim pelo site da Cyber Bridge e quero falar sobre a TI da minha empresa.",
+    "mensagemSimples": "Olá! Vim pelo site da Cyber Bridge e quero falar sobre a TI da minha empresa.",
+    "popup": true
+  },
+  "formulario": {
+    "acao": "#",
+    "titulo": "Fale com um especialista em TI",
+    "subtitulo": "Conte como está a TI da sua empresa. Um especialista responde para entender o seu cenário.",
+    "botao": "Quero um diagnóstico",
+    "botaoCurto": "Pedir diagnóstico",
+    "sucesso": "Recebemos o seu contato. Um especialista da Cyber Bridge vai falar com você.",
+    "campos": [
+      { "nome": "empresa", "rotulo": "Empresa", "tipo": "text", "autocomplete": "organization", "placeholder": "Nome da empresa" },
+      { "nome": "computadores", "rotulo": "Quantos computadores a empresa tem?", "tipo": "select", "opcoes": ["Até 10", "De 11 a 50", "De 51 a 200", "Mais de 200"] },
+      { "nome": "interesse", "rotulo": "O que você precisa?", "tipo": "select", "opcoes": ["Gestão proativa de TI", "Cibersegurança", "Redes e conectividade", "Backup e recuperação", "Gestão de vulnerabilidades", "Consultoria em TI", "Ainda não sei"] }
+    ]
+  },
+  "menu": {
+    "servicos": [
+      { "nome": "Gestão proativa de TI", "desc": "Monitoramento contínuo e prevenção de falhas", "url": "#servicos", "icone": "monitor" },
+      { "nome": "Cibersegurança avançada", "desc": "Firewall, detecção e resposta a incidentes", "url": "#servicos", "icone": "cadeado" },
+      { "nome": "Redes e conectividade", "desc": "Redes seguras, rápidas e escaláveis", "url": "#servicos", "icone": "rede" },
+      { "nome": "Backup e recuperação", "desc": "Dados protegidos e retorno rápido", "url": "#servicos", "icone": "banco-dados" },
+      { "nome": "Gestão de vulnerabilidades", "desc": "Testes de intrusão e correção de falhas", "url": "#servicos", "icone": "inseto" },
+      { "nome": "Consultoria estratégica", "desc": "TI alinhada aos objetivos do negócio", "url": "#servicos", "icone": "cerebro" }
+    ],
+    "links": [
+      { "nome": "Abrir chamado", "url": "https://central.cyberbridge.com.br/" }
+    ],
+    "cta": { "texto": "Pedir diagnóstico", "url": "#contato" }
+  },
+  "seo": {
+    "titulo": "Gestão de TI e cibersegurança para empresas | Cyber Bridge",
+    "descricao": "Gestão de TI proativa e cibersegurança para empresas: monitoramento, redes, backup e suporte contínuo para evitar paradas e proteger os seus dados.",
+    "fraseChave": "gestão de TI",
+    "tituloSocial": "Cyber Bridge: gestão de TI proativa e cibersegurança",
+    "descricaoSocial": "Monitoramento, segurança, redes, backup e consultoria para a TI da sua empresa funcionar sem sustos."
+  },
+  "rodape": {
+    "texto": "Gestão estratégica e proativa de TI: eficiência operacional, segurança da informação e continuidade do seu negócio.",
+    "tituloLinks": "Links rápidos",
+    "links": [
+      { "nome": "Abrir chamado", "url": "https://central.cyberbridge.com.br/" },
+      { "nome": "Termos de Serviço", "url": "/termos-de-servico/" },
+      { "nome": "Política de Privacidade", "url": "/politica-de-privacidade/" }
+    ]
+  },
+  "pagina": {
+    "id": "cyberbridge",
+    "nome": "Gestão de TI e cibersegurança",
+    "caminho": "/",
+    "secoes": [
+      {
+        "tipo": "topo",
+        "selo": "Gestão de TI **proativa** para empresas em crescimento",
+        "titulo": "Gestão de TI que conecta sua empresa com",
+        "destaque": "segurança e inovação",
+        "texto": "A Cyber Bridge cuida da **gestão de TI** da sua empresa de ponta a ponta: antecipa falhas, protege os seus dados e mantém a operação funcionando, para você focar no negócio.",
+        "beneficios": [
+          "Monitoramento contínuo e ações preventivas",
+          "Cibersegurança com detecção e resposta",
+          "Backup e recuperação de desastres",
+          "Diagnóstico, implementação e suporte"
+        ],
+        "botoes": [
+          { "texto": "Pedir diagnóstico", "url": "#contato", "estilo": "brand" },
+          { "texto": "Falar no WhatsApp", "url": "whatsapp" }
+        ],
+        "provas": [
+          { "icone": "escudo-check", "texto": "Segurança da informação" },
+          { "icone": "atualizar", "texto": "Continuidade do negócio" },
+          { "icone": "suporte", "texto": "Atendimento consultivo" }
+        ]
+      },
+      {
+        "tipo": "definicao",
+        "id": "o-que-e",
+        "menu": "O que é",
+        "etiqueta": "Sobre a Cyber Bridge",
+        "titulo": "O que é gestão de TI proativa?",
+        "paragrafos": [
+          "**Gestão de TI proativa** é cuidar da tecnologia da empresa antes que ela dê problema: monitorar, prevenir e corrigir falhas cedo, em vez de só agir quando algo para.",
+          "A Cyber Bridge é especializada em **gestão estratégica e proativa de TI** e atua como uma ponte entre a sua empresa e a excelência em tecnologia. O compromisso é com a **eficiência operacional**, a **segurança da informação** e a **continuidade do seu negócio**.",
+          "Nascemos para atender empresas em crescimento que precisam de **soluções de TI seguras, escaláveis e personalizadas**, com parceria contínua e redução de custos."
+        ],
+        "resumo": {
+          "titulo": "Em 30 segundos",
+          "itens": [
+            { "termo": "O que fazemos", "def": "Gestão proativa de TI, cibersegurança, redes, backup e consultoria." },
+            { "termo": "Para quem", "def": "Empresas em crescimento que dependem da TI para operar." },
+            { "termo": "Como", "def": "Diagnóstico, implementação e suporte contínuo, de ponta a ponta." },
+            { "termo": "Missão", "def": "Infraestrutura de TI com máxima eficiência, antecipando falhas e reduzindo paradas." }
+          ]
+        }
+      },
+      {
+        "tipo": "sinais",
+        "id": "para-quem",
+        "fundo": "alt",
+        "etiqueta": "Para quem é",
+        "titulo": "A sua empresa precisa de gestão de TI se…",
+        "itens": [
+          { "icone": "alerta", "texto": "A operação para quando um computador, servidor ou a internet cai." },
+          { "icone": "cadeado", "texto": "Você não sabe se a empresa está protegida contra ataques e vazamentos." },
+          { "icone": "banco-dados", "texto": "Ninguém testou se o backup realmente volta em caso de falha." },
+          { "icone": "ferramenta", "texto": "A TI só é lembrada quando alguma coisa quebra." },
+          { "icone": "grafico", "texto": "A empresa está crescendo e a estrutura de TI não acompanha." },
+          { "icone": "cifrao", "texto": "Os custos com tecnologia sobem sem um plano claro por trás." }
+        ]
+      },
+      {
+        "tipo": "cartoes",
+        "id": "servicos",
+        "menu": "Serviços",
+        "etiqueta": "Serviços",
+        "titulo": "Quais serviços de gestão de TI a Cyber Bridge oferece?",
+        "texto": "Seis frentes que cobrem a TI da sua empresa, do dia a dia à estratégia.",
+        "numerar": true,
+        "itens": [
+          { "icone": "monitor", "titulo": "Gestão proativa de TI", "texto": "Monitoramento contínuo e ações preventivas para garantir estabilidade, reduzir falhas e aumentar a produtividade da sua infraestrutura." },
+          { "icone": "cadeado", "titulo": "Cibersegurança avançada", "texto": "Segurança da informação completa, com firewall, detecção de ameaças e resposta a incidentes." },
+          { "icone": "rede", "titulo": "Redes e conectividade", "texto": "Projeto e implantação de redes seguras, rápidas e escaláveis para conectar a operação em qualquer ambiente." },
+          { "icone": "banco-dados", "titulo": "Backup e recuperação de desastres", "texto": "Backups automatizados e recuperação rápida para evitar perda de dados em falhas ou ataques." },
+          { "icone": "inseto", "titulo": "Gestão de vulnerabilidades", "texto": "Testes de intrusão e análises de segurança para achar e corrigir falhas antes que sejam exploradas." },
+          { "icone": "cerebro", "titulo": "Consultoria estratégica em TI", "texto": "Orientação personalizada para alinhar a infraestrutura de tecnologia aos objetivos do negócio." }
+        ]
+      },
+      {
+        "tipo": "tabela",
+        "id": "comparativo",
+        "menu": "Comparativo",
+        "fundo": "alt",
+        "etiqueta": "Comparativo",
+        "titulo": "Qual a diferença entre TI reativa e gestão de TI proativa?",
+        "texto": "Na TI reativa, alguém é chamado depois que o problema aparece. Na gestão proativa, o problema é evitado ou resolvido antes de parar a empresa.",
+        "legenda": "TI reativa comparada com a gestão de TI proativa da Cyber Bridge",
+        "comparativo": true,
+        "colunas": ["Ponto", "TI reativa", "Gestão proativa"],
+        "linhas": [
+          ["Quando age", "Depois que a falha acontece", "Antes, com monitoramento contínuo"],
+          ["Paradas", "Frequentes e inesperadas", "Menos paradas, com falhas antecipadas"],
+          ["Segurança", "Corrige depois do incidente", "Prevenção, detecção e resposta"],
+          ["Backup", "Nem sempre testado", "Automatizado, com plano de recuperação"],
+          ["Custos", "Imprevisíveis, por emergência", "Planejados, com foco em redução de custos"]
+        ]
+      },
+      {
+        "tipo": "passos",
+        "id": "como-funciona",
+        "menu": "Como funciona",
+        "etiqueta": "Como funciona",
+        "titulo": "Como funciona a gestão de TI da Cyber Bridge?",
+        "texto": "Atendimento de ponta a ponta, com uma abordagem consultiva e humanizada.",
+        "botao": { "texto": "Pedir diagnóstico", "url": "#contato", "estilo": "brand" },
+        "itens": [
+          { "titulo": "Diagnóstico", "texto": "Levantamos como está a infraestrutura, a segurança e os riscos da sua empresa, e o que mais pesa no dia a dia." },
+          { "titulo": "Plano sob medida", "texto": "Montamos as prioridades de acordo com os objetivos do negócio, com soluções seguras e escaláveis." },
+          { "titulo": "Implementação", "texto": "Colocamos as soluções em prática: redes, segurança, backup e monitoramento." },
+          { "titulo": "Suporte e melhoria contínua", "texto": "Acompanhamos a operação, antecipamos falhas e atendemos os chamados pela central de atendimento." }
+        ]
+      },
+      {
+        "tipo": "faq",
+        "id": "duvidas",
+        "menu": "Dúvidas",
+        "etiqueta": "Dúvidas",
+        "titulo": "Perguntas frequentes sobre gestão de TI",
+        "itens": [
+          { "pergunta": "O que é gestão de TI proativa?", "resposta": "É cuidar da tecnologia da empresa antes que ela dê problema: monitoramento contínuo e ações preventivas para reduzir falhas e paradas, em vez de só agir quando algo quebra." },
+          { "pergunta": "Quais serviços a Cyber Bridge oferece?", "resposta": "Gestão proativa de TI, cibersegurança avançada, redes e conectividade, backup e recuperação de desastres, gestão de vulnerabilidades e consultoria estratégica em TI." },
+          { "pergunta": "Como começa o atendimento?", "resposta": "Com um diagnóstico da sua estrutura de TI. A partir dele, montamos o plano, implementamos as soluções e seguimos com suporte contínuo." },
+          { "pergunta": "Para que tamanho de empresa é o serviço?", "resposta": "A Cyber Bridge atende empresas em crescimento que precisam de soluções de TI seguras, escaláveis e personalizadas." },
+          { "pergunta": "Já sou cliente. Como abro um chamado?", "resposta": "Pela [central de atendimento](https://central.cyberbridge.com.br/), no botão \"Abrir chamado\" do menu." }
+        ]
+      },
+      {
+        "tipo": "chamada",
+        "titulo": "Pronto para ter uma TI que trabalha a favor do seu negócio?",
+        "texto": "Fale com a Cyber Bridge e comece por um diagnóstico da sua estrutura de TI.",
+        "botoes": [
+          { "texto": "Pedir diagnóstico", "url": "#contato", "estilo": "brand" },
+          { "texto": "Falar no WhatsApp", "url": "whatsapp" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "marca": {
+    "nome": "[Nome da marca...]",
+    "segmento": "[segmento, ex.: contabilidade...]",
+    "logoTexto": ["[Primeira parte...]", "[Segunda parte...]"],
+    "logo": "",
+    "logoEscuro": "",
+    "simbolo": "",
+    "slogan": "[Frase curta da marca...]",
+    "descricao": "[O que a empresa faz, para quem e onde, em 1 ou 2 frases...]",
+    "razaoSocial": "[Razão social...]"
+  },
+  "tema": {
+    "cor": "#1D4ED8",
+    "padrao": "claro",
+    "botaoTema": true,
+    "raio": 22,
+    "forma": "pilula",
+    "fundo": { "estilo": "", "semente": "", "brilho": "suave" }
+  },
+  "site": {
+    "url": "https://[dominio-do-cliente...].com.br",
+    "idioma": "pt-BR",
+    "privacidade": "/politica-de-privacidade/",
+    "areaAtendida": "[Cidade, estado ou Brasil...]"
+  },
+  "contato": {
+    "whatsapp": "55[DDD e número...]",
+    "telefone": "",
+    "telefoneExibido": "",
+    "email": "[contato@dominio...]",
+    "cidade": "",
+    "cnpj": ""
+  },
+  "redes": { "instagram": "", "linkedin": "", "youtube": "", "facebook": "", "tiktok": "", "x": "" },
+  "whatsapp": {
+    "mensagem": "Olá! Sou {nome}, da {empresa}. Vim pelo site e quero saber mais.",
+    "mensagemSimples": "Olá! Vim pelo site e quero saber mais.",
+    "popup": true
+  },
+  "formulario": {
+    "acao": "#",
+    "titulo": "[Título do formulário...]",
+    "subtitulo": "[Prazo real de resposta, ex.: Respondemos em até 1 dia útil...]",
+    "botao": "Quero ser contatado",
+    "sucesso": "Recebemos o seu contato. Respondemos em breve.",
+    "campos": []
+  },
+  "menu": {
+    "servicos": [],
+    "links": [],
+    "cta": { "texto": "Falar com especialista", "url": "#contato" }
+  },
+  "seo": {
+    "titulo": "[Frase-chave | Marca, até 60 caracteres...]",
+    "descricao": "[De 120 a 156 caracteres, com a frase-chave...]",
+    "fraseChave": "[termo que o cliente busca no Google...]",
+    "imagem": ""
+  },
+  "rodape": { "texto": "", "tituloLinks": "Links", "links": [] },
+  "pagina": {
+    "id": "",
+    "nome": "",
+    "caminho": "/",
+    "secoes": [
+      { "tipo": "topo", "titulo": "[Título com a frase-chave...]", "destaque": "", "texto": "[Resposta direta com a frase-chave...]", "beneficios": [], "botoes": [{ "texto": "Falar no WhatsApp", "url": "whatsapp" }] },
+      { "tipo": "cartoes", "menu": "Serviços", "etiqueta": "Serviços", "titulo": "[Pergunta sobre os serviços, ex.: O que está incluído...]", "itens": [] },
+      { "tipo": "faq", "menu": "Dúvidas", "etiqueta": "Dúvidas", "titulo": "Perguntas frequentes", "itens": [] },
+      { "tipo": "chamada", "titulo": "[Frase da chamada final...]", "botoes": [{ "texto": "Falar no WhatsApp", "url": "whatsapp" }] }
+    ]
+  }
+}

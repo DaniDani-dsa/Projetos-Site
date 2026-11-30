@@ -1,2 +1,3 @@
 # Projetos-Site
-Projetos de Site a preço especial.
+
+Kit de sites white label. Comece pelo [LEIA-ME](LEIA-ME.md).
