@@ -1,4 +1,4 @@
-/* Núcleo white label · site.js · v2.0.0 · sem bibliotecas */
+/* Núcleo white label · site.js · v3.0.0 · sem bibliotecas */
 (function () {
   'use strict';
   var d = document, html = d.documentElement, w = window;
@@ -8,7 +8,7 @@
   function ler(area, k) { try { return w[area].getItem(k); } catch (e) { return null; } }
   var $ = function (s, c) { return (c || d).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
-  var celular = w.matchMedia('(max-width: 1199.98px)');
+  var celular = w.matchMedia('all'); // menu em tela cheia em todas as larguras
 
   /* Tema claro/escuro */
   $$('[data-wl-tema]').forEach(function (b) {
@@ -76,6 +76,27 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visto'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('is-visto'); });
+
+  /* Abas (serviços) */
+  $$('[data-wl-abas]').forEach(function (box) {
+    var lista = $('[role="tablist"]', box), abas = $$('[role="tab"]', box), paineis = $$('[data-wl-painel]', box);
+    lista.hidden = false;
+    paineis.forEach(function (p, i) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', abas[i].id); p.tabIndex = 0; p.hidden = i !== 0; });
+    function ativar(i, foco) {
+      abas.forEach(function (a, j) { a.setAttribute('aria-selected', String(i === j)); a.tabIndex = i === j ? 0 : -1; paineis[j].hidden = i !== j; });
+      if (foco) abas[i].focus();
+    }
+    abas.forEach(function (a, i) {
+      a.addEventListener('click', function () { ativar(i); });
+      a.addEventListener('keydown', function (e) {
+        var n = abas.length, k = e.key, j = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') j = (i + 1) % n;
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') j = (i - 1 + n) % n;
+        else if (k === 'Home') j = 0; else if (k === 'End') j = n - 1;
+        if (j !== null) { e.preventDefault(); ativar(j, true); }
+      });
+    });
+  });
 
   /* Faixa de clientes: pausa */
   $$('[data-wl-pausa]').forEach(function (b) {
