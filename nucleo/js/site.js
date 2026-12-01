@@ -1,4 +1,4 @@
-/* Núcleo white label · site.js · v3.0.0 · sem bibliotecas */
+/* Núcleo white label · site.js · v2.0.0 · sem bibliotecas */
 (function () {
   'use strict';
   var d = document, html = d.documentElement, w = window;
@@ -8,7 +8,7 @@
   function ler(area, k) { try { return w[area].getItem(k); } catch (e) { return null; } }
   var $ = function (s, c) { return (c || d).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
-  var celular = w.matchMedia('all'); // menu em tela cheia em todas as larguras
+  var celular = w.matchMedia('(max-width: 1199.98px)');
 
   /* Tema claro/escuro */
   $$('[data-wl-tema]').forEach(function (b) {
@@ -48,15 +48,7 @@
     $('.wl-ico--menu', burger).style.display = abrir ? 'none' : '';
     $('.wl-ico--fechar', burger).style.display = abrir ? '' : 'none';
     d.body.style.overflow = abrir ? 'hidden' : '';
-    if (abrir) { var primeiro = $('a', nav); if (primeiro) primeiro.focus(); }
   }
-  // Tab no último link do menu volta para o botão de fechar (o foco não escapa para a página)
-  if (nav) nav.addEventListener('keydown', function (e) {
-    if (e.key !== 'Tab' || nav.hidden) return;
-    var links = $$('a', nav), ultimo = links[links.length - 1];
-    if (!e.shiftKey && d.activeElement === ultimo) { e.preventDefault(); burger.focus(); }
-    else if (e.shiftKey && d.activeElement === links[0]) { e.preventDefault(); burger.focus(); }
-  });
   function ajustarMenu() { if (!nav) return; if (celular.matches) menu(false); else { nav.hidden = false; d.body.style.overflow = ''; } }
   if (burger) burger.addEventListener('click', function () { menu(nav.hidden); });
   if (nav) nav.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && celular.matches && !a.closest('.wl-sub')) menu(false); });
@@ -76,25 +68,7 @@
     if (cab) cab.classList.toggle('is-rolado', y > 8);
     if (barra && topo) barra.classList.toggle('is-visivel', y > topo.offsetTop + topo.offsetHeight - 80);
   }
-  var barraProg = $('.wl-progresso');
-  function progresso() {
-    if (!barraProg) return;
-    var h = d.documentElement.scrollHeight - w.innerHeight;
-    barraProg.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, (w.scrollY || 0) / h) : 0) + ')';
-  }
-  w.addEventListener('scroll', function () { aoRolar(); progresso(); }, { passive: true }); aoRolar(); progresso();
-
-  /* Seção atual marcada no menu */
-  var linksPag = $$('.wl-nav__pag a');
-  if (linksPag.length && 'IntersectionObserver' in w) {
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        linksPag.forEach(function (a) { if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    linksPag.forEach(function (a) { var s = d.getElementById(a.getAttribute('href').slice(1)); if (s) spy.observe(s); });
-  }
+  w.addEventListener('scroll', aoRolar, { passive: true }); aoRolar();
 
   /* Entrada dos blocos */
   var rv = $$('.rv');
@@ -102,39 +76,6 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visto'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('is-visto'); });
-
-  /* Abas (serviços) */
-  $$('[data-wl-abas]').forEach(function (box) {
-    var lista = $('[role="tablist"]', box), abas = $$('[role="tab"]', box), paineis = $$('[data-wl-painel]', box);
-    var largo = w.matchMedia('(min-width: 1024px)'), atual = 0;
-    // Computador: abas. Celular: todos os serviços empilhados, sem precisar tocar em nada.
-    function modo() {
-      var abasLigadas = largo.matches;
-      lista.hidden = !abasLigadas;
-      box.classList.toggle('is-abas', abasLigadas);
-      paineis.forEach(function (p, i) {
-        if (abasLigadas) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', abas[i].id); p.tabIndex = 0; p.hidden = i !== atual; }
-        else { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); p.removeAttribute('tabindex'); p.hidden = false; }
-      });
-    }
-    function ativar(i, foco) {
-      atual = i;
-      abas.forEach(function (a, j) { a.setAttribute('aria-selected', String(i === j)); a.tabIndex = i === j ? 0 : -1; paineis[j].hidden = i !== j; });
-      if (foco) abas[i].focus();
-    }
-    modo();
-    (largo.addEventListener ? largo.addEventListener('change', modo) : largo.addListener(modo));
-    abas.forEach(function (a, i) {
-      a.addEventListener('click', function () { ativar(i); });
-      a.addEventListener('keydown', function (e) {
-        var n = abas.length, k = e.key, j = null;
-        if (k === 'ArrowDown' || k === 'ArrowRight') j = (i + 1) % n;
-        else if (k === 'ArrowUp' || k === 'ArrowLeft') j = (i - 1 + n) % n;
-        else if (k === 'Home') j = 0; else if (k === 'End') j = n - 1;
-        if (j !== null) { e.preventDefault(); ativar(j, true); }
-      });
-    });
-  });
 
   /* Faixa de clientes: pausa */
   $$('[data-wl-pausa]').forEach(function (b) {
@@ -168,31 +109,16 @@
   }
   $$('input[type="tel"]').forEach(function (i) { i.addEventListener('input', function () { i.value = mascara(i.value); }); });
 
-  // Valida um campo e mostra a mensagem logo abaixo dele
-  function checar(c) {
-    var v = c.value.trim(), msg = '';
-    var rotulo = ((c.form.querySelector('label[for="' + c.id + '"]') || {}).textContent || 'este campo').replace(/\s*\(opcional\)/, '');
-    if (c.required && !v) msg = c.tagName === 'SELECT' ? 'Escolha uma opção em "' + rotulo + '".' : 'Preencha o campo "' + rotulo + '".';
-    else if (v && c.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Digite um e-mail válido, como nome@empresa.com.br.';
-    else if (v && c.type === 'tel' && v.replace(/\D/g, '').length < 10) msg = 'Digite o WhatsApp com DDD (10 ou 11 números).';
-    var id = c.id + '-erro', el = d.getElementById(id);
-    if (msg) {
-      if (!el) { el = d.createElement('p'); el.id = id; el.className = 'wl-campo__erro'; c.parentNode.appendChild(el); }
-      el.textContent = msg; c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', id);
-    } else {
-      if (el) el.remove(); c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby');
-    }
-    return !msg;
-  }
   function validar(form) {
-    var erros = $$('input:not([type="hidden"]):not([name="website_confirm"]), select', form).filter(function (c) { return !checar(c); });
-    if (!form.dataset.tentou) {
-      form.dataset.tentou = '1';
-      // Depois da primeira tentativa, cada campo se corrige enquanto a pessoa digita
-      $$('input, select', form).forEach(function (c) { c.addEventListener(c.tagName === 'SELECT' ? 'change' : 'input', function () { checar(c); }); });
-    }
-    form.dataset.erros = erros.length;
-    return erros[0] || null;
+    var erro = null;
+    $$('[required]', form).forEach(function (c) {
+      var ok = c.value.trim() !== '';
+      if (ok && c.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim());
+      if (ok && c.type === 'tel') ok = c.value.replace(/\D/g, '').length >= 10;
+      c.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !erro) erro = c;
+    });
+    return erro;
   }
   function preencherOrigem(form) {
     var o = origem();
@@ -219,7 +145,7 @@
     form.addEventListener('submit', function (e) {
       var campo = validar(form);
       if (campo) {
-        e.preventDefault(); var n = +form.dataset.erros; err.textContent = n > 1 ? 'Faltam ' + n + ' campos. Veja as indicações abaixo de cada um.' : 'Falta 1 campo. Veja a indicação abaixo dele.';
+        e.preventDefault(); err.textContent = 'Confira os campos destacados: ' + (form.querySelector('label[for="' + campo.id + '"]') || {}).textContent + ' está vazio ou inválido.';
         err.hidden = false; campo.focus(); return;
       }
       err.hidden = true; preencherOrigem(form);

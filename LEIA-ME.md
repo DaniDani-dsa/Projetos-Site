@@ -36,9 +36,9 @@ Requisitos: Node.js 20 ou mais novo. Para os testes: `npx playwright install chr
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `nucleo/css/base.css` | design system: temas claro/escuro, topo com a ponte, menu em tela cheia, serviços em abas, seção de contato com formulário, rodapé, pop-up |
+| `nucleo/css/base.css` | design system: temas claro/escuro, botões, cabeçalho, topo com formulário, 11 seções, rodapé, pop-up |
 | `nucleo/js/site.js` | menu e submenus, tema, formulário com máscara, origem do lead (UTM), pop-up do WhatsApp, eventos `dataLayer` |
-| `nucleo/fonts/` | Instrument Sans e Instrument Serif (OFL) |
+| `nucleo/fonts/` | Space Grotesk e JetBrains Mono variáveis (OFL) |
 | `ferramentas/briefing.mjs` | briefing guiado: nome, logomarca, cor, estilo, contato |
 | `ferramentas/gerar-tema.mjs` | cor da marca → `tema.css` com contraste WCAG AA conferido |
 | `ferramentas/fundos.mjs` | 9 estilos de fundo, desenho único por cliente (semente) e forma dos botões |

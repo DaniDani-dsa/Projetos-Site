@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const BRANCO = '#FFFFFF';
 const QUASE_PRETO = '#111114';
-const FUNDOS_ESCUROS = ['#12130F', '#191A15', '#20221C'];
-const FUNDOS_CLAROS = ['#FFFFFF', '#FBFAF7', '#F1EEE6'];
+const FUNDOS_ESCUROS = ['#0B0C0A', '#111310', '#171A16'];
+const FUNDOS_CLAROS = ['#FFFFFF', '#F5F4EF', '#ECEBE4'];
 
 export function hexParaRgb(hex) {
   let h = String(hex).trim().replace('#', '');
@@ -69,9 +69,9 @@ export function gerarTema({ cor, raio = 22, wa = '#0B7A3B' }) {
   }
 
   const tomClaro = misturar(brand, BRANCO, 0.9);
-  const inkLight = ajustar(brand, '#000000', [...FUNDOS_CLAROS, tomClaro, misturar(brand, '#FBFAF7', 0.9)], 4.5);
-  const tomEscuro = misturar(brand, '#12130F', 0.82); // etiquetas e ícones no escuro
-  const cartaoEscuro = misturar(brand, '#20221C', 0.92); // quadros tingidos
+  const inkLight = ajustar(brand, '#000000', [...FUNDOS_CLAROS, tomClaro, misturar(brand, '#F5F4EF', 0.9)], 4.5);
+  const tomEscuro = misturar(brand, '#0B0C0A', 0.82); // etiquetas e ícones no escuro
+  const cartaoEscuro = misturar(brand, '#171A16', 0.92); // quadros tingidos
   const inkDark = ajustar(brand, BRANCO, [...FUNDOS_ESCUROS, tomEscuro, cartaoEscuro], 4.5);
 
   const hlEscuro = misturar(brand, '#000000', 0.6);
@@ -86,15 +86,15 @@ export function gerarTema({ cor, raio = 22, wa = '#0B7A3B' }) {
     ['Texto do botão sobre a marca', onBrand, brandBotao, 4.5],
     ['Texto do botão sobre o hover', onBrand, hover, 4.5],
     ['Texto do botão sobre a 2ª cor', onBrand, alt, 4.5],
-    ['Marca como texto no tema claro', inkLight, '#FBFAF7', 4.5],
-    ['Marca como texto sobre linha clara', inkLight, '#F1EEE6', 4.5],
+    ['Marca como texto no tema claro', inkLight, '#F5F4EF', 4.5],
+    ['Marca como texto sobre linha clara', inkLight, '#ECEBE4', 4.5],
     ['Marca como texto sobre tom claro', inkLight, tomClaro, 4.5],
-    ['Marca como texto no tema escuro', inkDark, '#12130F', 4.5],
-    ['Marca como texto sobre cartão escuro', inkDark, '#20221C', 4.5],
+    ['Marca como texto no tema escuro', inkDark, '#0B0C0A', 4.5],
+    ['Marca como texto sobre cartão escuro', inkDark, '#171A16', 4.5],
     ['Marca como texto sobre quadro tingido', inkDark, cartaoEscuro, 4.5],
     ['Destaque sobre a marca (título grande)', hlOnBrand, brand, 3],
     ['Foco no tema claro', focusLight, BRANCO, 3],
-    ['Foco no tema escuro', inkDark, '#12130F', 3],
+    ['Foco no tema escuro', inkDark, '#0B0C0A', 3],
     ['Texto do botão WhatsApp', BRANCO, waCor, 4.5],
   ];
   const relatorio = pares.map(([nome, a, b, min]) => {

@@ -37,7 +37,7 @@ const TEMAS = ['claro', 'escuro'];
       const estouro = await page.evaluate(() => {
         const w = document.documentElement.clientWidth;
         return [...document.querySelectorAll('body *')].filter((el) => {
-          if (el.closest('.wl-marquee, .wl-isca, .wl-fundo__camada, .wl-bloco__fundo, [hidden], .wl-sr')) return false;
+          if (el.closest('.wl-marquee, .wl-isca, .wl-fundo__camada, [hidden], .wl-sr')) return false;
           const r = el.getBoundingClientRect();
           return r.width && (r.right > w + 1 || r.left < -1);
         }).slice(0, 5).map((el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''));

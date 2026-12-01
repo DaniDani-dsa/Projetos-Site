@@ -2,15 +2,15 @@
    ok     5.18:1  Texto do botão sobre a marca (#FFFFFF sobre #5F7350)
    ok     6.31:1  Texto do botão sobre o hover (#FFFFFF sobre #546546)
    ok     4.58:1  Texto do botão sobre a 2ª cor (#FFFFFF sobre #697B5B)
-   ok     5.11:1  Marca como texto no tema claro (#5D714E sobre #FBFAF7)
-   ok     4.60:1  Marca como texto sobre linha clara (#5D714E sobre #F1EEE6)
-   ok     4.70:1  Marca como texto sobre tom claro (#5D714E sobre #EFF1EE)
-   ok     5.62:1  Marca como texto no tema escuro (#829277 sobre #12130F)
-   ok     4.84:1  Marca como texto sobre cartão escuro (#829277 sobre #20221C)
-   ok     4.51:1  Marca como texto sobre quadro tingido (#829277 sobre #252820)
+   ok     5.12:1  Marca como texto no tema claro (#5A6D4C sobre #F5F4EF)
+   ok     4.71:1  Marca como texto sobre linha clara (#5A6D4C sobre #ECEBE4)
+   ok     4.96:1  Marca como texto sobre tom claro (#5A6D4C sobre #EFF1EE)
+   ok     5.45:1  Marca como texto no tema escuro (#7C8C70 sobre #0B0C0A)
+   ok     4.89:1  Marca como texto sobre cartão escuro (#7C8C70 sobre #171A16)
+   ok     4.54:1  Marca como texto sobre quadro tingido (#7C8C70 sobre #1D211B)
    ok     3.87:1  Destaque sobre a marca (título grande) (#DCE0D9 sobre #5F7350)
    ok    18.46:1  Foco no tema claro (#11150E sobre #FFFFFF)
-   ok     5.62:1  Foco no tema escuro (#829277 sobre #12130F)
+   ok     5.45:1  Foco no tema escuro (#7C8C70 sobre #0B0C0A)
    ok     5.44:1  Texto do botão WhatsApp (#FFFFFF sobre #0B7A3B)
    Todos os pares passam na WCAG 2.2 AA.
 */
@@ -23,10 +23,10 @@
   --brand-deep: #2B3424;
   --brand-soft: #8F9D85;
   --brand-alt: #697B5B;
-  --ink-brand-light: #5D714E;
-  --ink-brand-dark: #829277;
+  --ink-brand-light: #5A6D4C;
+  --ink-brand-dark: #7C8C70;
   --hl-on-brand: #DCE0D9;
   --focus-light: #11150E;
   --wa: #0B7A3B;
-  --radius: 20px;
+  --radius: 4px;
 }

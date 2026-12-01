@@ -18,12 +18,13 @@
     "cor": "#5F7350",
     "padrao": "claro",
     "botaoTema": true,
-    "raio": 20,
-    "forma": "pilula",
+    "raio": 4,
+    "forma": "reto",
     "fundo": {
       "estilo": "grade",
-      "semente": "Cyber Bridge",
-      "brilho": "suave"
+      "semente": "Cyber Bridge · ponte",
+      "brilho": "suave",
+      "intensidade": 0.22
     }
   },
   "site": {
@@ -73,8 +74,7 @@
           "De 11 a 50",
           "De 51 a 200",
           "Mais de 200"
-        ],
-        "obrigatorio": false
+        ]
       },
       {
         "nome": "interesse",
@@ -88,16 +88,10 @@
           "Gestão de vulnerabilidades",
           "Consultoria em TI",
           "Ainda não sei"
-        ],
-        "obrigatorio": false
+        ]
       }
     ],
-    "etiqueta": "Pedido de diagnóstico",
-    "depois": [
-      "Você envia o formulário (leva menos de 1 minuto).",
-      "Um especialista da Cyber Bridge entra em contato para entender o seu cenário.",
-      "Começamos pelo diagnóstico da sua estrutura de TI."
-    ]
+    "etiqueta": "Diagnóstico de TI"
   },
   "menu": {
     "servicos": [
@@ -215,10 +209,6 @@
             "icone": "suporte",
             "texto": "Atendimento consultivo"
           }
-        ],
-        "ponte": [
-          "Sua empresa",
-          "Tecnologia"
         ]
       },
       {
@@ -226,7 +216,7 @@
         "id": "o-que-e",
         "menu": "O que é",
         "etiqueta": "Sobre a Cyber Bridge",
-        "titulo": "O que é **gestão de TI** proativa?",
+        "titulo": "O que é gestão de TI proativa?",
         "paragrafos": [
           "**Gestão de TI proativa** é cuidar da tecnologia da empresa antes que ela dê problema: monitorar, prevenir e corrigir falhas cedo, em vez de só agir quando algo para.",
           "A Cyber Bridge é especializada em **gestão estratégica e proativa de TI** e atua como uma ponte entre a sua empresa e a excelência em tecnologia. O compromisso é com a **eficiência operacional**, a **segurança da informação** e a **continuidade do seu negócio**.",
@@ -292,7 +282,7 @@
         "id": "servicos",
         "menu": "Serviços",
         "etiqueta": "Serviços",
-        "titulo": "Quais serviços de **gestão de TI** a Cyber Bridge oferece?",
+        "titulo": "Quais serviços de gestão de TI a Cyber Bridge oferece?",
         "texto": "Seis frentes que cobrem a TI da sua empresa, do dia a dia à estratégia.",
         "numerar": true,
         "itens": [
@@ -334,7 +324,7 @@
         "menu": "Comparativo",
         "fundo": "alt",
         "etiqueta": "Comparativo",
-        "titulo": "Qual a diferença entre TI reativa e gestão de TI **proativa**?",
+        "titulo": "Qual a diferença entre TI reativa e gestão de TI proativa?",
         "texto": "Na TI reativa, alguém é chamado depois que o problema aparece. Na gestão proativa, o problema é evitado ou resolvido antes de parar a empresa.",
         "legenda": "TI reativa comparada com a gestão de TI proativa da Cyber Bridge",
         "comparativo": true,
@@ -376,11 +366,12 @@
         "id": "como-funciona",
         "menu": "Como funciona",
         "etiqueta": "Como funciona",
-        "titulo": "Como funciona a gestão de TI da **Cyber Bridge**?",
+        "titulo": "Como funciona a gestão de TI da Cyber Bridge?",
         "texto": "Atendimento de ponta a ponta, com uma abordagem consultiva e humanizada.",
         "botao": {
           "texto": "Pedir diagnóstico",
-          "url": "#contato"
+          "url": "#contato",
+          "estilo": "brand"
         },
         "itens": [
           {
@@ -406,7 +397,7 @@
         "id": "duvidas",
         "menu": "Dúvidas",
         "etiqueta": "Dúvidas",
-        "titulo": "Perguntas frequentes sobre **gestão de TI**",
+        "titulo": "Perguntas frequentes sobre gestão de TI",
         "itens": [
           {
             "pergunta": "O que é gestão de TI proativa?",
@@ -432,7 +423,7 @@
       },
       {
         "tipo": "chamada",
-        "titulo": "Pronto para ter uma TI que trabalha **a favor** do seu negócio?",
+        "titulo": "Pronto para ter uma TI que trabalha a favor do seu negócio?",
         "texto": "Fale com a Cyber Bridge e comece por um diagnóstico da sua estrutura de TI.",
         "botoes": [
           {
@@ -446,12 +437,6 @@
           }
         ],
         "etiqueta": "Próximo passo"
-      },
-      {
-        "tipo": "contato",
-        "etiqueta": "Contato",
-        "titulo": "Fale com um **especialista** em TI",
-        "menu": "Contato"
       }
     ]
   }
