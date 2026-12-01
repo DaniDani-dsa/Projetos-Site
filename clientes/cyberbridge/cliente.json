@@ -73,7 +73,8 @@
           "De 11 a 50",
           "De 51 a 200",
           "Mais de 200"
-        ]
+        ],
+        "obrigatorio": false
       },
       {
         "nome": "interesse",
@@ -87,10 +88,16 @@
           "Gestão de vulnerabilidades",
           "Consultoria em TI",
           "Ainda não sei"
-        ]
+        ],
+        "obrigatorio": false
       }
     ],
-    "etiqueta": "Pedido de diagnóstico"
+    "etiqueta": "Pedido de diagnóstico",
+    "depois": [
+      "Você envia o formulário (leva menos de 1 minuto).",
+      "Um especialista da Cyber Bridge entra em contato para entender o seu cenário.",
+      "Começamos pelo diagnóstico da sua estrutura de TI."
+    ]
   },
   "menu": {
     "servicos": [

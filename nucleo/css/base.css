@@ -99,6 +99,9 @@ main:focus { outline: none; }
 /* ========== Cabeçalho e menu em tela cheia ========== */
 .wl-cab { position: sticky; top: 0; z-index: 70; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); transition: box-shadow .3s; }
 .wl-cab.is-rolado { box-shadow: 0 1px 0 var(--line); }
+.wl-progresso { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink-brand); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.wl-nav__pag a[aria-current] { color: var(--ink-brand); }
+.wl-nav__pag a[aria-current]::after { content: 'você está aqui'; margin-left: auto; align-self: center; font-family: var(--font); font-size: .8rem; font-weight: 600; }
 .wl-cab__in { display: flex; align-items: center; gap: 12px; min-height: 76px; }
 .wl-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 1.15rem; letter-spacing: -.02em; flex: none; margin-right: auto; }
 .wl-logo:hover { text-decoration: none; }
@@ -134,13 +137,13 @@ main:focus { outline: none; }
 .no-js .wl-nav { border-top: 1px solid var(--line); }
 
 /* ========== Topo: frase centralizada + ponte ========== */
-.wl-topo { position: relative; overflow: hidden; padding: clamp(48px, 9vw, 120px) 0 clamp(40px, 6vw, 72px); text-align: center; isolation: isolate; }
+.wl-topo { position: relative; overflow: hidden; padding: clamp(36px, 6vw, 80px) 0 clamp(40px, 6vw, 72px); text-align: center; isolation: isolate; }
 .wl-topo::before { content: ''; position: absolute; inset: -20% -10% auto; height: 80%; z-index: -1; background: radial-gradient(50% 50% at 50% 30%, color-mix(in srgb, var(--brand) calc(var(--glow, .16) * 100%), transparent), transparent 70%); }
 .wl-topo .wl-sobre { display: block; }
 .wl-topo .wl-sobre::before { display: inline-block; vertical-align: middle; margin: -2px 10px 0 0; }
-.wl-topo h1 { font-family: var(--serif); font-size: clamp(2.9rem, 1.2rem + 6.2vw, 6.6rem); line-height: .98; letter-spacing: -.02em; max-width: 13ch; margin-inline: auto; }
+.wl-topo h1 { font-family: var(--serif); font-size: clamp(2.6rem, 1rem + 4.4vw, 5.25rem); line-height: 1; letter-spacing: -.02em; max-width: 17ch; margin-inline: auto; }
 .wl-hl { font-style: italic; color: var(--ink-brand); }
-.wl-topo__lead { margin: 28px auto 0; max-width: 36em; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); color: var(--muted); }
+.wl-topo__lead { margin: 22px auto 0; max-width: 36em; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); color: var(--muted); }
 .wl-topo__lead strong { color: var(--text); font-weight: 600; }
 .wl-botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .wl-topo .wl-botoes { justify-content: center; }
@@ -207,12 +210,13 @@ main:focus { outline: none; }
 .wl-bloco :focus-visible { outline-color: var(--on-brand); }
 .wl-sintomas li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, var(--on-brand) 28%, transparent); font-size: 1.1rem; font-weight: 500; line-height: 1.4; }
 .wl-sintomas li:first-child { padding-top: 0; }
-.wl-sintomas .wl-ico { width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: var(--on-brand); color: var(--brand-btn); stroke-width: 3; margin-top: -1px; }
+.wl-sintomas .wl-ico { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--on-brand); color: var(--brand-btn); stroke-width: 2.5; margin-top: -1px; }
 
 /* ========== Serviços em abas ========== */
 .wl-abas { display: grid; gap: 24px; }
 @media (min-width: 1024px) { .wl-abas { grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; } }
 .wl-abas__lista { display: grid; gap: 4px; }
+.wl-abas__lista[hidden] { display: none; }
 .wl-aba { display: flex; align-items: center; gap: 16px; width: 100%; padding: 18px 20px; border: 1px solid transparent; border-radius: calc(var(--radius) * .8); background: none; color: var(--muted); text-align: left; cursor: pointer; font: 500 1.15rem/1.25 var(--font); transition: background .3s, color .3s, border-color .3s; }
 .wl-aba__n { font-size: .8rem; font-weight: 600; min-width: 1.6em; }
 .wl-aba:hover { color: var(--text); background: var(--tint); }
@@ -220,9 +224,11 @@ main:focus { outline: none; }
 .wl-aba[aria-selected="true"] .wl-aba__n { color: var(--ink-brand); }
 .wl-aba__seta { margin-left: auto; width: 18px; height: 18px; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s var(--ease); color: var(--ink-brand); }
 .wl-aba[aria-selected="true"] .wl-aba__seta { opacity: 1; transform: none; }
-.wl-painel { position: relative; overflow: hidden; padding: clamp(32px, 4vw, 56px); border-radius: calc(var(--radius) * 1.4); background: var(--surface); border: 1px solid var(--line); min-height: 100%; }
+.wl-painel { position: relative; overflow: hidden; padding: clamp(32px, 4vw, 56px); border-radius: calc(var(--radius) * 1.4); background: var(--surface); border: 1px solid var(--line); }
+.wl-abas.is-abas .wl-painel { min-height: 100%; }
 .wl-painel + .wl-painel { margin-top: 16px; }
-.js .wl-abas .wl-painel + .wl-painel { margin-top: 0; }
+.wl-abas.is-abas .wl-painel + .wl-painel { margin-top: 0; }
+@media (max-width: 1023.98px) { .wl-painel { padding: 28px; } .wl-painel h3 { margin-top: 20px; } .wl-painel::after { font-size: 3rem; } }
 .wl-painel[hidden] { display: none; }
 .js .wl-painel:not([hidden]) { animation: wl-painel .5s var(--ease); }
 @keyframes wl-painel { from { opacity: 0; transform: translateY(10px); } }
@@ -341,6 +347,10 @@ main:focus { outline: none; }
 .wl-canais li:last-child a, .wl-canais li:last-child span { border-bottom: 1px solid var(--line); }
 .wl-canais a:hover { color: var(--ink-brand); }
 .wl-canais .wl-ico { width: 20px; height: 20px; color: var(--ink-brand); }
+.wl-depois { margin-top: 32px; padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); counter-reset: dep; }
+.wl-depois__t { margin: 0 0 12px; font-weight: 600; }
+.wl-depois li { counter-increment: dep; display: flex; gap: 12px; align-items: baseline; padding: 6px 0; color: var(--muted); }
+.wl-depois li::before { content: counter(dep); flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--tint); color: var(--ink-brand); font-size: .8rem; font-weight: 700; transform: translateY(-1px); }
 .wl-cartao-form { padding: clamp(28px, 4vw, 48px); border-radius: calc(var(--radius) * 1.4); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sombra); }
 .wl-cartao-form h3 { font-family: var(--serif); font-size: 2rem; line-height: 1.1; }
 .wl-cartao-form > p { color: var(--muted); margin-top: 8px; }
@@ -355,6 +365,9 @@ main:focus { outline: none; }
 .wl-campo input:focus, .wl-campo select:focus { outline: none; border-color: var(--ink-brand); background: var(--surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
 .wl-campo [aria-invalid="true"] { border-color: #B3261E; }
 .wl-escuro .wl-campo [aria-invalid="true"] { border-color: #FF8A80; }
+.wl-opc { font-weight: 400; color: var(--muted); }
+.wl-campo__erro { margin: 0; font-size: .88rem; font-weight: 500; color: #B3261E; }
+.wl-escuro .wl-campo__erro { color: #FF8A80; }
 .wl-isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .wl-form__legal { font-size: .82rem; color: var(--muted); margin: 0; text-align: center; }
 .wl-msg { padding: 14px 18px; border-radius: 14px; font-weight: 500; }
